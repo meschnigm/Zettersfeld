@@ -1,4 +1,24 @@
 #!/usr/bin/env bash
+
+# ==============================================================================
+# optimize_images.sh
+#
+# Wandelt alle Bilder (jpg, jpeg, png, tif, tiff) aus ./bilder in WebP um
+# (800px & 1600px Breite, Qualität 88), bereinigt Dateinamen (Kleinschreibung,
+# Umlaute -> ae/oe/ue/ss, Leerzeichen/Unterstriche -> -) und speichert sie in
+# ./bilder/optimized.
+#
+# Aufruf (immer aus dem Repo-Root ~/zettersfeld/Zettersfeld starten!):
+#   ./scripts/optimize_images.sh                     # Originale behalten
+#   ./scripts/optimize_images.sh --delete-originals  # Originale danach löschen
+#
+# Voraussetzung: ffmpeg muss installiert sein.
+# ==============================================================================
+
+
+
+
+
 set -euo pipefail
 
 INPUT_DIR="bilder"
