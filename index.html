@@ -733,7 +733,7 @@
 
                         <h3>Im 1. Schuppen - Die Sauna</h3>
                         <ul>
-                            <li>Seit 2026 gibt es nun eine Sauna. Falls ihr die Nutzen wollt die Packliste um Badelatschen, Bademantel und Saunatüger und evtl. Saunaaufguss erweitern. Zu beachten ist dass der Boiler nicht gleichzeitig betrieben werden kann. (Sicherung fliegt) Falls das passiert einfach im Sicherungskasten wieder einschalten. Es kann die Hauptsicherung ganz unten oder die Boilersicherung betroffen sein.</li> 
+                            <li>Seit 2026 gibt es nun eine Sauna. Falls ihr die Nutzen wollt die Packliste um Badelatschen, Bademantel und Saunatüger und evtl. Saunaaufguss erweitern. Zu beachten ist dass der Boiler nicht gleichzeitig betrieben werden kann. (Sicherung fliegt) Falls das passiert einfach im Sicherungskasten wieder einschalten. Es kann die Hauptsicherung ganz unten oder die Boilersicherung betroffen sein. Nach der Nutzung bitte 5-10 Minuten bei geöffneter Tür lüften um die Feuchtigkeit aus der Sauna zu bekommen.</li> 
                         </ul>
                         <img class="step-image" src="bilder/optimized/sauna-800.webp" loading="lazy" decoding="async" alt="Sauna">
 
@@ -1120,8 +1120,12 @@
                     <img class="step-image" src="bilder/optimized/Bad_Frostschutz.webp" loading="lazy" decoding="async" alt="Frostschutzmittel für WC und Waschbecken im Bad">
                 </div>
             </div>
+            <div id="abreise-sauna-wassereimer" class="final-checklist">
+                <h3>9) Sauna / Wassereimer leeren</h3>
+                <p>Leere den Wassereimer aus der Sauna, damit kein Wasser darin stehen bleibt und nicht einfrieren kann.</p>
+            </div>
             <div id="abreise-wasser-zuleitung-entleeren" class="final-checklist">
-                <h3>9) Wasser-Zuleitung entleeren</h3>
+                <h3>10) Wasser-Zuleitung entleeren</h3>
                 <p>Schließe nun im Keller das Handrad für das Hauptventil im Uhrzeigersinn vollständig.</p>
                 <p>Bringe danach den Kugelhahn in die senkrechte Position, damit das Wasser, das noch in den Leitungen steht, in die Kanne ablaufen kann.</p>
                 <p>Schütte das Wasser aus der Kanne außerhalb der Hütte weg und stelle die Kanne wieder unter.</p>
@@ -1130,16 +1134,16 @@
                 <img class="step-image" src="bilder/optimized/Keller_Wasseranschluss_offen.webp" loading="lazy" decoding="async" alt="Offener Wasseranschluss im Keller">
             </div>
             <div id="abreise-fensterlaeden" class="final-checklist">
-                <h3>10) Fensterläden schließen</h3>
+                <h3>11) Fensterläden schließen</h3>
                 <p>Schließe nun alle Fensterläden. Am besten hilft dabei jemand von außen mit.</p>
             </div>
             <div id="abreise-abschliessen" class="final-checklist">
-                <h3>11) Abschließen</h3>
+                <h3>12) Abschließen</h3>
                 <p>Schließe die obere Stube und alle 3 Schuppen ab und lege die Schlüssel auf den Esstisch. Dort sollten nun 3 Schlüssel liegen.</p>
                 <img class="step-image" src="bilder/optimized/Stube_Schlüssel_bereitlegen.webp" loading="lazy" decoding="async" alt="Schlüssel auf dem Esstisch in der Stube">
             </div>
             <div id="abreise-vorraete" class="final-checklist">
-                <h3>12) Vorräte und Hinweise</h3>
+                <h3>13) Vorräte und Hinweise</h3>
                 <ul>
                     <li>Gib bitte kurz Bescheid, wenn etwas fehlt oder knapp wird.</li>
                     <li>Melde Schäden oder Besonderheiten bitte direkt.</li>
@@ -1543,7 +1547,7 @@
                 this.stepComplete = {};
                 this.defaultSections = ['anreise', 'ankunft', 'abreise', 'allgemein'];
                 this.ankunftSections = ['strom', 'wasser', 'wasser-aufdrehen', 'boiler', 'ofen', 'eheizung', 'muelltueten-vorbereiten'];
-                this.abreiseSections = ['abreise-strom-boiler', 'abreise-endreinigung', 'abreise-wasser-abdrehen', 'abreise-boiler-entleeren', 'abreise-ofen', 'abreise-eheizung', 'abreise-kaffeemaschine', 'abreise-frostschutz', 'abreise-wasser-zuleitung-entleeren', 'abreise-fensterlaeden', 'abreise-abschliessen', 'abreise-vorraete'];
+                this.abreiseSections = ['abreise-strom-boiler', 'abreise-endreinigung', 'abreise-wasser-abdrehen', 'abreise-boiler-entleeren', 'abreise-ofen', 'abreise-eheizung', 'abreise-kaffeemaschine', 'abreise-frostschutz', 'abreise-sauna-wassereimer', 'abreise-wasser-zuleitung-entleeren', 'abreise-fensterlaeden', 'abreise-abschliessen', 'abreise-vorraete'];
                 this.init();
             }
 
@@ -1552,7 +1556,7 @@
                 this.mainContent = document.querySelector('.main-content');
                 this.stepContainers = document.querySelectorAll('.step-container');
                 this.sections = document.querySelectorAll(
-                    '#anreise, #anreise-adresse, #anreise-fussweg, #anreise-heizung, #ankunft, #strom, #wasser, #wasser-aufdrehen, #boiler, #ofen, #eheizung, #muelltueten-vorbereiten, #abreise, #abreise-strom-boiler, #abreise-wasser-abdrehen, #abreise-boiler-entleeren, #abreise-ofen, #abreise-endreinigung, #abreise-fensterlaeden, #abreise-eheizung, #abreise-kaffeemaschine, #abreise-frostschutz, #abreise-wasser-zuleitung-entleeren, #abreise-abschliessen, #abreise-vorraete, #allgemein, #menubaum, #wlan, #internet, #musik, #beleuchtung, #skibindung, #skischuhtrockner, #einrichtung, #hofladen, #diashow, #belegungskalender, #notfall, #muellkalender'
+                    '#anreise, #anreise-adresse, #anreise-fussweg, #anreise-heizung, #ankunft, #strom, #wasser, #wasser-aufdrehen, #boiler, #ofen, #eheizung, #muelltueten-vorbereiten, #abreise, #abreise-strom-boiler, #abreise-wasser-abdrehen, #abreise-boiler-entleeren, #abreise-ofen, #abreise-endreinigung, #abreise-fensterlaeden, #abreise-eheizung, #abreise-kaffeemaschine, #abreise-frostschutz, #abreise-sauna-wassereimer, #abreise-wasser-zuleitung-entleeren, #abreise-abschliessen, #abreise-vorraete, #allgemein, #menubaum, #wlan, #internet, #musik, #beleuchtung, #skibindung, #skischuhtrockner, #einrichtung, #hofladen, #diashow, #belegungskalender, #notfall, #muellkalender'
                 );
                 this.chapterButtons = document.querySelectorAll('.chapter-btn');
                 this.prevBtn = document.getElementById('prevBtn');
