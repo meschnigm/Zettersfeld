@@ -553,21 +553,64 @@
                             <li>Falls der Scan nicht funktioniert, SSID und Schlüssel manuell eingeben.</li>
                         </ul>
                     </div>
-                    <div id="internet" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>🌐 Internet</h3>
-                        <p><a class="map-link" target="_blank" rel="noopener" href="https://selfcare.lidl-connect.at/credit#/bank">Lidl Connect: Guthaben aufladen</a></p>
+<div style="padding: 20px;">
+    <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
+    <h3>🌐 Internet</h3>
+    <p>
+        <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://selfcare.lidl-connect.at/credit#/bank">
+            Lidl Connect: Guthaben aufladen
+        </a>
+    </p>
 
-                        <div class="tip">
-                            Nach Aufladung mit <strong>10 €</strong> steht Internet für <strong>30 Tage</strong> zur Verfügung (<strong>ohne Datenbegrenzung</strong>).
-                        </div>
+    <div class="tip">
+        Nach Aufladung mit <strong>10 €</strong> steht das Internet für <strong>30 Tage</strong> zur Verfügung (<strong>ohne Datenbegrenzung</strong>). Bitte nur aufladen, wenn aktuell kein Internet funktioniert.
+    </div>
 
-                        <h3>Kurzanleitung Aufladung (Lidl Connect AT)</h3>
-                        <ul>
-                            <li>Obigen Link öffnen und "via Online Zahlung" "einmalig aufladen" mit Rufnummer <strong>0043 69020064153 </strong> eingeben.</li>
-                            <li>Aufladung mit <strong>10 €</strong> auswählen und als Zahlungsart eine Kreditkarte angeben.</li>
-                        </ul>
-                    </div>
+    <h3>Kurzanleitung Aufladung (Lidl Connect AT)</h3>
+    <ol>
+        <li>
+            Button oben antippen und <strong>„via Online-Zahlung“</strong> → <strong>„einmalig aufladen“</strong> wählen. Als Rufnummer
+            <strong id="lidl-phone">0043 690 20064153</strong> eingeben
+            <button type="button" class="btn btn-secondary" style="margin-left: 6px; padding: 2px 8px; font-size: 0.85em;" onclick="copyLidlPhone(this)">
+                Kopieren
+            </button>.
+        </li>
+        <li>
+            <strong>10 €</strong> auswählen und als Zahlungsart eine Kreditkarte angeben.
+        </li>
+    </ol>
+
+    <p class="note">
+        Das Internet steht nach wenigen Minuten automatisch zur Verfügung. Falls weiterhin keine Verbindung besteht, kurz den Router neu starten.
+    </p>
+</div>
+
+<script>
+    function copyLidlPhone(btn) {
+        const number = '004369020064153';
+        const originalText = btn.textContent;
+        const done = () => {
+            btn.textContent = 'Kopiert';
+            setTimeout(() => { btn.textContent = originalText; }, 1800);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(number).then(done).catch(() => fallbackCopy(number, done));
+        } else {
+            fallbackCopy(number, done);
+        }
+    }
+
+    function fallbackCopy(text, done) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } finally { document.body.removeChild(ta); }
+    }
+</script>
                     <div id="musik" style="display:none; margin-top:20px;">
                         <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
                         <h3>🎵 Musik</h3>
