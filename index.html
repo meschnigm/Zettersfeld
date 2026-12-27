@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,40 +17,95 @@
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
     <title>How-To-Hütte - Schritt-für-Schritt</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-            height: 100vh; display: flex; background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .sidebar { 
-            width: 280px; background: white; box-shadow: 2px 0 15px rgba(0,0,0,0.1); 
-            overflow-y: auto; padding: 20px; z-index: 200;
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            height: 100vh;
+            display: flex;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
         }
-        .tree-toggle { 
-            position: fixed; top: 20px; left: 20px; background: #4299e1; color: white; 
-            border: none; padding: 12px; border-radius: 25px; cursor: pointer; z-index: 300;
-            font-size: 16px; box-shadow: 0 4px 12px rgba(66,153,225,0.3);
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            padding: 20px;
+            z-index: 200;
         }
-        .tree-toggle:hover { background: #3182ce; transform: translateY(-1px); }
-        .tree ul { list-style: none; padding-left: 20px; }
-        .tree-item { 
-            padding: 12px 8px; margin: 4px 0; border-radius: 8px; cursor: pointer; 
-            transition: all 0.2s; position: relative; font-size: 14px;
+
+        .tree-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            cursor: pointer;
+            z-index: 300;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
         }
-        .tree-item:hover { background: #f7fafc; }
-        .tree-item.active { 
-            background: linear-gradient(135deg, #48bb78, #38a169); color: white; 
+
+        .tree-toggle:hover {
+            background: #3182ce;
+            transform: translateY(-1px);
+        }
+
+        .tree ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .tree-item {
+            padding: 12px 8px;
+            margin: 4px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .tree-item:hover {
+            background: #f7fafc;
+        }
+
+        .tree-item.active {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
             font-weight: 600;
         }
-        .tree-item.done::before { 
-            content: '✅ '; font-weight: bold;
+
+        .tree-item.done::before {
+            content: '✅ ';
+            font-weight: bold;
         }
-        .tree-item .children { display: none; }
-        .tree-item.expanded .children { display: block; }
-        .main-content { 
-            flex: 1; display: flex; flex-direction: column;
-            padding: 20px; overflow-y: auto; margin-left: 0;
+
+        .tree-item .children {
+            display: none;
         }
+
+        .tree-item.expanded .children {
+            display: block;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+            margin-left: 0;
+        }
+
         .chapter-nav {
             display: flex;
             gap: 10px;
@@ -57,6 +113,7 @@
             margin-top: 0;
             margin-bottom: 12px;
         }
+
         .chapter-btn {
             padding: 8px 14px;
             border: 1px solid #cbd5e0;
@@ -66,25 +123,81 @@
             font-weight: 600;
             color: #2d3748;
         }
+
         .chapter-btn.active {
             background: #4299e1;
             color: white;
             border-color: #4299e1;
         }
+
         .allgemein-links a {
             display: block;
             text-decoration: none;
             color: #2d3748;
             font-weight: 600;
         }
-        .progress-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
-        .progress-fill { height: 100%; background: linear-gradient(90deg, #48bb78, #38a169); width: 0%; transition: width 0.3s ease; border-radius: 4px; }
-        .step-container { display: none; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-        .step-container.active { display: block; animation: slideIn 0.3s ease; }
-        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; align-items: center; margin-top: 30px; }
-        .step-complete { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-        .complete-checkbox { transform: scale(1.6); accent-color: #48bb78; }
+
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .step-container {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-container.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .step-complete {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .complete-checkbox {
+            transform: scale(1.6);
+            accent-color: #48bb78;
+        }
+
         .sequence-info {
             display: none;
             margin-top: 16px;
@@ -95,6 +208,7 @@
             color: #22543d;
             font-weight: 600;
         }
+
         .sequence-info-content {
             display: flex;
             align-items: center;
@@ -102,6 +216,7 @@
             gap: 12px;
             flex-wrap: wrap;
         }
+
         .sequence-reset-btn {
             padding: 10px 16px;
             border: 1px solid #9ae6b4;
@@ -113,20 +228,51 @@
             cursor: pointer;
             transition: background 0.2s ease, transform 0.2s ease;
         }
+
         .sequence-reset-btn:hover {
             background: #f0fff4;
             transform: translateY(-1px);
         }
-        .btn { padding: 12px 24px; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-size: 16px; }
-        .btn-primary { background: #4299e1; color: white; }
-        .btn-primary:hover:not(:disabled) { background: #3182ce; transform: translateY(-1px); }
-        .btn-secondary { background: #e2e8f0; color: #4a5568; }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .section-back { margin-bottom: 15px; }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #3182ce;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .section-back {
+            margin-bottom: 15px;
+        }
+
         .qr-box {
             margin-top: 15px;
             text-align: center;
         }
+
         .qr-box img {
             width: 220px;
             max-width: 100%;
@@ -135,13 +281,18 @@
             border: 1px solid #e2e8f0;
             box-shadow: none;
         }
+
         .diagram-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 15px;
             margin: 10px 0 20px 0;
         }
-        .diagram-grid img { margin: 0; }
+
+        .diagram-grid img {
+            margin: 0;
+        }
+
         .external-table {
             width: 100%;
             height: 70vh;
@@ -150,6 +301,7 @@
             border-radius: 12px;
             background: #fff;
         }
+
         .table-wrap {
             width: 100%;
             overflow-x: auto;
@@ -158,12 +310,14 @@
             border-radius: 12px;
             background: white;
         }
+
         .z-table {
             width: 100%;
             min-width: 760px;
             border-collapse: collapse;
             font-size: 14px;
         }
+
         .z-table th,
         .z-table td {
             border: 1px solid #e2e8f0;
@@ -171,11 +325,13 @@
             text-align: center;
             white-space: nowrap;
         }
+
         .z-table th {
             background: #f7fafc;
             font-weight: 700;
             color: #2d3748;
         }
+
         .pdf-viewer {
             width: 100%;
             height: 75vh;
@@ -184,21 +340,25 @@
             border-radius: 12px;
             background: #fff;
         }
+
         .muell-termine {
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
+
         .muell-termin {
             background: #f7fafc;
             border-left: 4px solid #90cdf4;
             border-radius: 10px;
             padding: 10px 12px;
         }
+
         .muell-termin-zeit {
             color: #4a5568;
             margin-top: 4px;
         }
+
         .calendar-embed {
             width: 100%;
             height: 75vh;
@@ -207,24 +367,29 @@
             border-radius: 12px;
             background: #fff;
         }
+
         .reservation-form {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px;
             margin-top: 16px;
         }
+
         .reservation-form .full-width {
             grid-column: 1 / -1;
         }
+
         .reservation-field {
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
+
         .reservation-field label {
             font-weight: 600;
             color: #2d3748;
         }
+
         .reservation-field input,
         .reservation-field textarea {
             width: 100%;
@@ -235,10 +400,12 @@
             color: #2d3748;
             background: #fff;
         }
+
         .reservation-field textarea {
             min-height: 120px;
             resize: vertical;
         }
+
         .slideshow-frame {
             background: #f7fafc;
             border: 1px solid #e2e8f0;
@@ -246,12 +413,14 @@
             padding: 16px;
             margin-top: 16px;
         }
+
         .slideshow-stage {
             position: relative;
             overflow: hidden;
             border-radius: 14px;
             background: #1a202c;
         }
+
         .slideshow-stage img {
             width: 100%;
             max-height: 68vh;
@@ -262,28 +431,33 @@
             box-shadow: none;
             background: #1a202c;
         }
+
         .slideshow-caption {
             margin-top: 12px;
             font-weight: 600;
             color: #2d3748;
         }
+
         .slideshow-meta {
             margin-top: 4px;
             color: #4a5568;
             font-size: 14px;
         }
+
         .slideshow-controls {
             display: flex;
             gap: 10px;
             margin-top: 14px;
             flex-wrap: wrap;
         }
+
         .slideshow-thumbs {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
             gap: 10px;
             margin-top: 16px;
         }
+
         .slideshow-thumb {
             border: 2px solid transparent;
             border-radius: 12px;
@@ -292,9 +466,11 @@
             cursor: pointer;
             overflow: hidden;
         }
+
         .slideshow-thumb.active {
             border-color: #4299e1;
         }
+
         .slideshow-thumb img {
             width: 100%;
             height: 84px;
@@ -304,6 +480,7 @@
             border-radius: 10px;
             box-shadow: none;
         }
+
         .upload-actions {
             display: flex;
             gap: 12px;
@@ -311,60 +488,134 @@
             align-items: center;
             margin-top: 12px;
         }
+
         .upload-help {
             font-size: 14px;
             color: #4a5568;
         }
-        h1 { color: #2d3748; font-size: 2.2em; text-align: center; margin-bottom: 20px; }
-        h2 { color: #2b6cb0; border-bottom: 3px solid #bee3f8; padding-bottom: 10px; margin-bottom: 20px; }
-        h3 { color: #2c5282; margin: 25px 0 15px 0; }
-        .step-container > div,
+
+        h1 {
+            color: #2d3748;
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #2b6cb0;
+            border-bottom: 3px solid #bee3f8;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #2c5282;
+            margin: 25px 0 15px 0;
+        }
+
+        .step-container>div,
         .step-container h2,
         .step-container h3 {
             scroll-margin-top: 84px;
         }
-        img { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); margin: 15px 0; }
-        .step-image { width: 100%; max-width: 820px; display: block; }
-        .warn { background: #fed7d7; border-left: 5px solid #e53e3e; padding: 15px; margin: 15px 0; border-radius: 8px; }
-        .tip { background: #e6fffa; border-left: 4px solid #00b5ad; padding: 15px; margin: 15px 0; border-radius: 8px; }
-        ul { list-style: none; padding: 0; }
-        li { background: #f7fafc; margin: 12px 0; padding: 18px; border-radius: 12px; border-left: 4px solid #e2e8f0; }
-        input[type="checkbox"] { transform: scale(1.4); margin-right: 12px; accent-color: #48bb78; }
-        .final-checklist { background: #f0fff4; padding: 25px; border-radius: 16px; margin-top: 30px; }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            margin: 15px 0;
+        }
+
+        .step-image {
+            width: 100%;
+            max-width: 820px;
+            display: block;
+        }
+
+        .warn {
+            background: #fed7d7;
+            border-left: 5px solid #e53e3e;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .tip {
+            background: #e6fffa;
+            border-left: 4px solid #00b5ad;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f7fafc;
+            margin: 12px 0;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #e2e8f0;
+        }
+
+        input[type="checkbox"] {
+            transform: scale(1.4);
+            margin-right: 12px;
+            accent-color: #48bb78;
+        }
+
+        .final-checklist {
+            background: #f0fff4;
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 30px;
+        }
+
         .split-checklist {
             display: grid;
             grid-template-columns: minmax(0, 1.2fr) minmax(260px, 1fr);
             gap: 18px;
             align-items: start;
         }
+
         .split-checklist .split-text {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
             padding: 14px;
         }
+
         .split-checklist .split-text h3 {
             margin-top: 0;
         }
+
         .split-checklist .split-text p {
             margin: 0;
             color: #2d3748;
             line-height: 1.5;
         }
+
         .split-checklist .split-media {
             display: flex;
             flex-direction: column;
             gap: 12px;
         }
+
         .split-checklist .split-media .step-image {
             max-width: 100%;
             margin: 0;
         }
+
         .emergency-list {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 14px;
         }
+
         .emergency-list li {
             display: flex;
             flex-direction: column;
@@ -376,20 +627,24 @@
             background: linear-gradient(180deg, #f8fbff 0%, #eef5fb 100%);
             box-shadow: 0 8px 18px rgba(44, 82, 130, 0.08);
         }
+
         .emergency-list li strong {
             color: #1a365d;
         }
+
         .inline-detail-image {
             max-width: 100%;
             margin: auto 0 0;
         }
-        @media (max-width: 768px) { 
+
+        @media (max-width: 768px) {
             body {
                 display: block;
                 height: auto;
                 min-height: 100dvh;
                 overflow-x: hidden;
             }
+
             .main-content {
                 margin-left: 0 !important;
                 display: block;
@@ -397,6 +652,7 @@
                 padding: 12px;
                 overflow: visible;
             }
+
             .chapter-nav {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -410,6 +666,7 @@
                 box-shadow: none;
                 overflow: visible;
             }
+
             .chapter-btn {
                 min-height: 48px;
                 width: 100%;
@@ -418,95 +675,118 @@
                 border-radius: 14px;
                 white-space: normal;
             }
+
             .pdf-viewer {
                 height: 65vh;
                 min-height: 340px;
             }
+
             .calendar-embed {
                 height: 68vh;
                 min-height: 420px;
             }
+
             .step-container {
                 padding: 18px 14px 20px;
                 border-radius: 14px;
-                box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
             }
-            .step-container > div,
+
+            .step-container>div,
             .step-container h2,
             .step-container h3 {
                 scroll-margin-top: 24px;
             }
+
             h1 {
                 font-size: 1.7em;
                 margin-bottom: 14px;
             }
+
             h2 {
                 font-size: 1.4em;
                 margin-bottom: 14px;
                 padding-bottom: 8px;
             }
+
             h3 {
                 font-size: 1.15em;
                 margin: 18px 0 10px 0;
             }
+
             li {
                 padding: 14px;
                 margin: 10px 0;
             }
+
             .warn,
             .tip,
             .final-checklist {
                 padding: 14px;
                 margin-top: 16px;
             }
+
             #anreise-adresse {
                 padding: 18px 14px !important;
                 font-size: 1.15em !important;
                 line-height: 1.35;
             }
+
             #anreise-adresse span {
                 font-size: 1.15em !important;
             }
+
             .map-link {
                 display: inline-block;
                 margin: 6px 6px 0 0;
             }
+
             .step-image {
                 margin: 12px 0;
                 border-radius: 10px;
             }
+
             .btn {
                 min-height: 44px;
             }
+
             .split-checklist {
                 grid-template-columns: 1fr;
                 gap: 12px;
             }
+
             .split-checklist .split-text {
                 padding: 12px;
             }
+
             .reservation-form {
                 grid-template-columns: 1fr;
             }
+
             .slideshow-stage img {
                 max-height: 46vh;
             }
+
             .slideshow-thumbs {
                 grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
             }
+
             .upload-actions {
                 flex-direction: column;
                 align-items: stretch;
             }
+
             .sequence-info-content {
                 align-items: stretch;
             }
+
             .sequence-reset-btn {
                 width: 100%;
             }
         }
     </style>
 </head>
+
 <body>
     <main class="main-content">
         <div class="chapter-nav" id="chapterNav">
@@ -516,473 +796,688 @@
             <button class="chapter-btn" data-step="3">Allgemein</button>
         </div>
 
-                <!-- STEP 3: ALLGEMEIN -->
-                <div class="step-container" data-step="3">
-                    <div id="allgemein">
-                        <h2>🛠️ Allgemein</h2>
-                        <div id="menubaum" style="background: #e6fffa; padding: 25px; border-radius: 12px;">
-                            <ul class="allgemein-links" style="font-size:1.2em;">
-                                <li><a href="#einrichtung" onclick="showAllgemeinSection('einrichtung')">🪑 Einrichtung</a></li>
-                                <li><a href="#wlan" onclick="showAllgemeinSection('wlan')">📶 WLAN</a></li>
-                                <li><a href="#internet" onclick="showAllgemeinSection('internet')">🌐 Internet</a></li>
-                                <li><a href="#beleuchtung" onclick="showAllgemeinSection('beleuchtung')">💡 Beleuchtung</a></li>
-                                <li><a href="#musik" onclick="showAllgemeinSection('musik')">🎵 Musik</a></li>
-                                <li><a href="#skischuhtrockner" onclick="showAllgemeinSection('skischuhtrockner')">👢 Skischuhtrockner</a></li>
-                                <li><a href="#skibindung" onclick="showAllgemeinSection('skibindung')">⛷️ Skibindung einstellen</a></li>
-                                <li><a href="#hofladen" onclick="showAllgemeinSection('hofladen')">🧺 Hofladen</a></li>
-                                <li><a href="#diashow" onclick="showAllgemeinSection('diashow')">🖼️ Diashow</a></li>
-                                <li><a href="#belegungskalender" onclick="showAllgemeinSection('belegungskalender')">📅 Belegungskalender</a></li>
-                                <li><a href="#muellkalender" onclick="showAllgemeinSection('muellkalender')">🗑️ Müll</a></li>
-                                <li><a href="#notfall" onclick="showAllgemeinSection('notfall')">🚨 Notfall</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div id="wlan" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>📶 WLAN</h3>
-                        <p>&emsp;<strong>SSID:</strong> FRITZ!Box 6890 TS</p>
-                        <p>&emsp;<strong>Schlüssel:</strong> 2912 1972 0904 1977</p>
-                        <div class="qr-box">
-                            <img
-                                src="WLAN/wlan-qr.png"
-                                alt="QR-Code für WLAN FRITZ!Box 6890 TS"
-                            >
-                        </div>
-                        <ul>
-                            <li>Auf dem Smartphone die Kamera öffnen und den QR-Code scannen.</li>
-                            <li>Falls der Scan nicht funktioniert, SSID und Schlüssel manuell eingeben.</li>
-                        </ul>
-                    </div>
-<div id="internet" style="padding: 20px;">
-    <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-    <h3>🌐 Internet</h3>
-    <p>
-        <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://selfcare.lidl-connect.at/credit#/bank">
-            Lidl Connect: Guthaben aufladen
-        </a>
-    </p>
-
-    <div class="tip">
-        Nach Aufladung mit <strong>10 €</strong> steht das Internet für <strong>30 Tage</strong> zur Verfügung (<strong>ohne Datenbegrenzung</strong>). Bitte nur aufladen, wenn aktuell kein Internet funktioniert.
-    </div>
-
-    <h3>Kurzanleitung Aufladung (Lidl Connect AT)</h3>
-    <ol>
-        <li>
-            Button oben antippen und <strong>„via Online-Zahlung“</strong> → <strong>„einmalig aufladen“</strong> wählen. Als Rufnummer
-            <strong id="lidl-phone">0043 690 20064153</strong> eingeben
-            <button type="button" class="btn btn-secondary" style="margin-left: 6px; padding: 2px 8px; font-size: 0.85em;" onclick="copyLidlPhone(this)">
-                Kopieren
-            </button>.
-        </li>
-        <li>
-            <strong>10 €</strong> auswählen und als Zahlungsart eine Kreditkarte angeben.
-        </li>
-    </ol>
-
-    <p class="note">
-        Das Internet steht nach wenigen Minuten automatisch zur Verfügung. Falls weiterhin keine Verbindung besteht, kurz den Router neu starten.
-    </p>
-</div>
-
-<script>
-    function copyLidlPhone(btn) {
-        const number = '004369020064153';
-        const originalText = btn.textContent;
-        const done = () => {
-            btn.textContent = 'Kopiert';
-            setTimeout(() => { btn.textContent = originalText; }, 1800);
-        };
-
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(number).then(done).catch(() => fallbackCopy(number, done));
-        } else {
-            fallbackCopy(number, done);
-        }
-    }
-
-    function fallbackCopy(text, done) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } finally { document.body.removeChild(ta); }
-    }
-</script>
-                    <div id="musik" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>🎵 Musik</h3>
-                        <img src="bilder/optimized/Stube_Sonos.webp" alt="Sonos Lautsprecher in der Stube">
-                        <p><a class="map-link" target="_blank" rel="noopener" href="https://www.sonos.com/de-de/controller-app">Sonos-App öffnen / installieren</a></p>
-                        <p><a class="map-link" target="_blank" rel="noopener" href="https://www.sonos.com/de-de/guides/move?srsltid=AfmBOopFlb3SNO-lwerOJxauTg8T0PfQ2Lojj10ndpLPOSkhN4n57bxi">Original Sonos Move Anleitung</a></p>
-
-                        <div class="tip">
-                            <strong>Vorhanden:</strong> 2x Sonos Move<br>
-                            <strong>Hinweis:</strong> Im Sonos-Konto ist <strong>Deezer</strong> bereits verknüpft.
-                        </div>
-
-                        <h3>Kurzanleitung (angelehnt an Sonos Move Guide)</h3>
-                        <ul>
-                            <li><strong>1) Sonos-App öffnen</strong> und mit dem vorhandenen Konto anmelden.</li>
-                            <li><strong>2) WLAN nutzen:</strong> Beide Move im selben WLAN lassen.</li>
-                            <li><strong>3) Stereo aktivieren:</strong> In der Sonos-App ein <strong>Stereopaar</strong> erstellen (zwei gleiche Lautsprecher).</li>
-                            <li><strong>4) Musik starten:</strong> In der Sonos-App <strong>Deezer</strong> auswählen und abspielen.</li>
-                        </ul>
-
-                        <h3>Bluetooth-Betrieb (nur 1 Box)</h3>
-                        <ul>
-                            <li>An der Rückseite die <strong>Modus-Taste</strong> drücken, bis Bluetooth aktiv ist.</li>
-                            <li>Am Smartphone Bluetooth öffnen und <strong>Move</strong> auswählen.</li>
-                            <li>Für das erste Pairing ggf. Modus-Taste länger drücken.</li>
-                            <li>Im Bluetooth-Modus spielt nur <strong>eine</strong> Box (kein Stereo-Paar).</li>
-                        </ul>
-
-                        <h3>Bedienelemente</h3>
-                        <div class="diagram-grid">
-                            <img src="bilder/sonos-move-bedienelemente-oben.svg" alt="Schema der Bedienelemente auf der Oberseite der Sonos Move">
-                            <img src="bilder/sonos-move-anschlussfeld-rueckseite.svg" alt="Schema der Rückseite und Tasten der Sonos Move">
-                        </div>
-                        <ul>
-                            <li><strong>Oben:</strong> Lauter/Leiser, Play/Pause, Mikrofon-Taste.</li>
-                            <li><strong>Rückseite:</strong> Ein/Aus-Taste, Modus-Taste für WLAN/Bluetooth, Statusanzeige.</li>
-                            <li><strong>Laden:</strong> über Ladebasis oder kompatibles USB‑C-Ladegerät.</li>
-                        </ul>
-                    </div>
-                    <div id="beleuchtung" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>💡 Beleuchtung (Philips Hue)</h3>
-                        <img src="bilder/optimized/Stube_Hue_Bridge.webp" alt="Hue Bridge hinter dem Fernseher in der Stube">
-                        <p><a class="map-link" target="_blank" rel="noopener" href="https://www.philips-hue.com/de-de/explore-hue/apps">Hue-App herunterladen</a></p>
-                        <ul>
-                            <li>Hue-App auf dem Smartphone installieren und öffnen.</li>
-                            <li>Smartphone mit dem Hütten-WLAN verbinden.</li>
-                            <li>In der Hue-App „Bridge hinzufügen“ wählen und die gefundene Bridge auswählen.</li>
-                            <li>Zur Kopplung den runden Button auf der Bridge drücken. (Gerät rechts mit 3-LEDs unter dem Fernseher.)</li>
-                        </ul>
-                    </div>
-                    <div id="skibindung" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>⛷️ Skibindung einstellen</h3>
-                        <div class="tip">
-                            Der Z-Wert beschreibt, wann die Bindung auslöst. Er hängt u. a. von Körperdaten, Sohlenlänge und Fahrkönnen ab.
-                        </div>
-                        <div class="table-wrap">
-                            <table class="z-table" aria-label="Z-Wert-Tabelle nach ISO 11088 (Quelle: Fischer)">
-                                <thead>
-                                    <tr>
-                                        <th>Gewicht / Größe</th>
-                                        <th>bis 250</th>
-                                        <th>251–270</th>
-                                        <th>271–290</th>
-                                        <th>291–310</th>
-                                        <th>311–330</th>
-                                        <th>über 330</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>10–13</td><td>0,75</td><td>0,75</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-                                    <tr><td>14–17</td><td>1,00</td><td>1,00</td><td>0,75</td><td>–</td><td>–</td><td>–</td></tr>
-                                    <tr><td>18–21</td><td>1,50</td><td>1,25</td><td>1,00</td><td>–</td><td>–</td><td>–</td></tr>
-                                    <tr><td>22–25</td><td>1,75</td><td>1,50</td><td>1,50</td><td>1,25</td><td>–</td><td>–</td></tr>
-                                    <tr><td>26–30</td><td>2,25</td><td>2,00</td><td>1,75</td><td>1,50</td><td>1,50</td><td>–</td></tr>
-                                    <tr><td>31–35</td><td>2,75</td><td>2,50</td><td>2,25</td><td>2,00</td><td>1,75</td><td>1,75</td></tr>
-                                    <tr><td>36–41</td><td>3,50</td><td>3,00</td><td>2,75</td><td>2,50</td><td>2,25</td><td>2,00</td></tr>
-                                    <tr><td>42–48 / &lt;148 cm</td><td>–</td><td>3,50</td><td>3,00</td><td>3,00</td><td>2,75</td><td>2,50</td></tr>
-                                    <tr><td>49–57 / 149–157 cm</td><td>–</td><td>4,50</td><td>4,00</td><td>3,50</td><td>3,50</td><td>3,00</td></tr>
-                                    <tr><td>58–66 / 158–166 cm</td><td>–</td><td>5,50</td><td>5,00</td><td>4,50</td><td>4,00</td><td>3,50</td></tr>
-                                    <tr><td>67–78 / 167–178 cm</td><td>–</td><td>6,50</td><td>6,00</td><td>5,50</td><td>5,00</td><td>4,50</td></tr>
-                                    <tr><td>79–94 / 179–194 cm</td><td>–</td><td>7,50</td><td>7,00</td><td>6,50</td><td>6,00</td><td>5,50</td></tr>
-                                    <tr><td>ab 95 / &gt;195 cm</td><td>–</td><td>–</td><td>8,50</td><td>8,00</td><td>7,00</td><td>6,50</td></tr>
-                                    <tr><td>Erweiterung</td><td>–</td><td>–</td><td>10,00</td><td>9,50</td><td>8,50</td><td>8,00</td></tr>
-                                    <tr><td>Erweiterung</td><td>–</td><td>–</td><td>11,00</td><td>11,00</td><td>10,00</td><td>9,50</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="tip">Für vollständige Details und Erklärungen bitte den Originalartikel öffnen.</div>
-                    </div>
-                    <div id="muellkalender" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>🗑️ Müll</h3>
-                        <div class="tip">
-                            <a class="map-link" target="_blank" rel="noopener" href="https://maps.app.goo.gl/P1p2fLim8B7sbqJW6">Street View: Müllabgabe</a><br>
-                            Parkplatz links und Müllabgabe rechts.
-                        </div>
-                        <div class="tip">
-                            <strong>Termine in den kommenden 3 Wochen:</strong><br>
-                            <div id="nextMuellTermine" class="muell-termine">Wird berechnet ...</div>
-                        </div>
-                        <div class="tip">
-                            Die Mülltüten für die Sammelstelle liegen im <strong>Vorraum</strong> in einer der beiden Schubladen.<br>
-                            Bei der Sammelstelle werden <strong>nur bedruckte Müllsäcke</strong> angenommen.<br>
-                            Mit dem Kauf dieser Säcke ist die <strong>Müllgebühr bereits entrichtet</strong>.<br>
-                            Zusätzlich liegen <strong>neutrale Müllsäcke</strong> bereit, falls der Müll wegen der Abgabetermine mit nach Hause genommen werden muss.
-                        </div>
-                        <img class="step-image" src="bilder/optimized/bezahlte Mülltüten.webp" loading="lazy" decoding="async" alt="Bezahlte Mülltüten für die Sammelstelle">
-                    </div>
-                    <div id="skischuhtrockner" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>👢 Skischuhtrockner</h3>
-                        <img src="https://oskari.at/cdn/shop/files/oskari-bora-10-elektrischer-schuhtrockner-fur-10-paar-schuhe-mit-warmluft-438700.jpg?v=1771843771" alt="Oskari BORA 10 Skischuhtrockner">
-                        <div class="tip">
-                            Hinweis: Die <strong>Zeitschaltuhr befindet sich auf der rechten Geräteseite</strong>.
-                        </div>
-                        <img src="https://oskari.at/cdn/shop/files/Schalter_und_Uhr.jpg?v=1771948162" alt="Schalter und Zeitschaltuhr auf der rechten Geräteseite">
-                    </div>
-                    <div id="einrichtung" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>🪑 Einrichtung</h3>
-                        <div class="tip">
-                            Übersicht der vorhandenen Einrichtung und Ausrüstung vor Ort. Bitte räume alles wieder an seinen Platz, bevor du gehst.
-                        </div>
-
-                        <h3>Wohnen &amp; Schlafen</h3>
-                        <ul>
-                            <li>Schlafplatz für bis zu 10 Personen, optimal sind bis zu 8 Personen.</li>
-                            <li>Matratzen, Decken und Kopfkissen sind vorhanden.</li>
-                            <li>Bettbezug, Spannbettlaken bzw. Schlafsäcke bitte mitbringen.</li>
-                        </ul>
-
-                        <h3>Küche &amp; Essen</h3>
-                        <ul>
-                            <li><strong>Komplette Kücheneinrichtung:</strong> Induktionsherd und Ofen, Mikrowelle, Thermomix, Kaffeevollautomat, 80-Liter-Boiler.</li>
-                        </ul>
-
-                        <h3>Im Erdgeschoss</h3>
-                        <ul>
-                            <li>4-Bettzimmer<br>(2 Stockbetten, jeweils 80 x 200 cm), jeweils mit einer Schublade für private Dinge.</li>
-                            <li>1 Schlafsofa (190 x 200 cm) für bis zu 2 Personen.</li>
-                            <li>Unter der Treppe zum 1. OG befindet sich ein Weber Kugelgrill. Grillkohle, Eierbriketts und Anzünder solltest du mitbringen, falls du grillen willst.</li>
-                            <li>TV, Blu-ray und Apple TV mit Streaming-Optionen (Netflix, Prime, Disney, WOW – das Angebot kann sich ändern).</li>
-                            <li>Müllsäcke und Säcke für den Gelben Sack finden sich in den Schubladen der Garderobe im Vorraum. Dort liegen auch die Tischtennisschläger.</li>
-                        </ul>
-                        <img class="step-image" src="bilder/optimized/Stube_Fernbedienungen.webp" loading="lazy" decoding="async" alt="Fernbedienungen in der Stube für TV, Blu-ray und Apple TV">
-
-                        <h3>Vorraum 1. Stock</h3>
-                        <ul>
-                            <li>5 Liegestühle.<br><img class="step-image" src="bilder/optimized/Vorraum_OG_Liegestühle.webp" loading="lazy" decoding="async" alt="Liegestühle im Vorraum im 1. Stock"></li>
-                            <li>Werkzeug (alles, was man braucht).<br><img class="step-image" src="bilder/optimized/Vorraum_OG_Werkzeug.webp" loading="lazy" decoding="async" alt="Werkzeug im Vorraum im 1. Stock"></li>
-                            <li>Kraxe.<br><img class="step-image" src="bilder/optimized/Vorraum_OG_Kraxe.webp" loading="lazy" decoding="async" alt="Kraxe im Vorraum im 1. Stock"></li>
-                            <li>5 Rennrodel und Zipfelbobs. Wichtig: Solltest du beim Rodeln an einer Kneipe vorbeikommen, bitte die Schlitten mit den Schlössern gegen Diebstahl sichern. Der Code für die Schlösser ist 911.</li>
-                        </ul>
-
-                        <h3>Schlafstube im 1. Stock</h3>
-                        <ul>
-                            <li>1 Doppelbett (140*200cm) und 2 Einzelbetten (100*200cm).</li>
-                            <li>Schreibtisch mit Bildschirm sowie USB-C-Dockingstation, Tastatur und Maus.</li>
-                        </ul>
-
-                        <h3>Im 1. Schuppen - Die Sauna</h3>
-                        <ul>
-                            <li>Seit 2026 gibt es nun eine Sauna. Falls ihr die Nutzen wollt die Packliste um Badelatschen, Bademantel und Saunatücher und evtl. Saunaaufguss erweitern. </li> 
-                            <div class="warn">Zu beachten ist dass der Boiler nicht gleichzeitig betrieben werden kann. (Sicherung fliegt) Falls das passiert einfach im Sicherungskasten wieder einschalten. Es kann die Hauptsicherung ganz unten oder die Boilersicherung betroffen sein. Nach der Nutzung bitte 5-10 Minuten bei geöffneter Tür lüften um die Feuchtigkeit aus der Sauna zu bekommen.</div> 
-                        </ul>
-                        <img class="step-image" src="bilder/optimized/sauna-800.webp" loading="lazy" decoding="async" alt="Sauna">
-
-                        <h3>Im 2. Schuppen</h3>
-                        <ul>
-                            <li>Frostschutz.</li>
-                            <li>Wikingerschach.</li>
-                        </ul>
-
-                        <h3>Im Traktorschuppen (letzter Schuppen)</h3>
-                        <ul>
-                            <li>2 Paar Schneeschuhe.</li>
-                        </ul>
-                        <img class="step-image" src="bilder/optimized/Traktorschuppen_Schneeschuhe.jpeg" loading="lazy" decoding="async" alt="Schneeschuhe im Traktorschuppen">
-
-
-                        <h3>Sanitär &amp; Reinigung</h3>
-                        <ul>
-                            <li>WC, Handwaschbecken sowie Dusche.</li>
-                            <li>Fön.</li>
-                            <li>Reinigungsmittel (Allzweck, Bad, Boden)</li>
-                            <li>Besen, Wischer, Müllzubehör</li>
-                        </ul>
-                    </div>
-                    <div id="hofladen" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>🧺 Hofladen</h3>
-                        <div class="tip">
-                            Der Hofladen liegt direkt auf dem Weg und bietet regionale Produkte wie <strong>Brot, Butter, Milch, Eier und Speck</strong>.
-                        </div>
-                        <div class="tip">
-                            <a class="map-link" target="_blank" rel="noopener" href="https://maps.app.goo.gl/rtbaJyGkjqRjHjwn6">Street View: Hofladen</a><br>
-                            Bei Abholung nachts hängt Martina die Sachen an die untere Haustür. Links hineingehen, wo das untere Auto zu sehen ist. Tagsüber an der oberen Haustür klingeln.
-                        </div>
-                        <ul>
-                            <li><strong>Kontakt:</strong> Martina Baumgartner</li>
-                            <li><strong>Telefon:</strong> <a href="tel:+436606229013">+43 660 6229013</a></li>
-                            <li><strong>Adresse:</strong> Prappernitze 1, 9904 Thurn</li>
-                            <li><strong>Vorbestellung:</strong> per WhatsApp möglich.</li>
-                        </ul>
-                    </div>
-                    <div id="diashow" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>🖼️ Diashow</h3>
-                        <div class="tip">
-                            Hier findest du schöne Eindrücke von der Hütte und vom Zettersfeld.
-                        </div>
-                        <div class="tip" id="slideshowStorageHint">
-                            Eigene Bilder können direkt hochgeladen und mit allen geteilt werden.
-                        </div>
-                        <div class="tip" id="supabaseConfigHint">
-                            Neue Bilder erscheinen je nach Einstellung direkt oder erst nach Freigabe.
-                        </div>
-                        <div class="slideshow-frame">
-                            <div class="slideshow-stage">
-                                <img id="slideshowImage" src="bilder/optimized/Hütte_Winter.webp" alt="Diashow Bild der Hütte">
-                            </div>
-                            <div class="slideshow-caption" id="slideshowCaption">Hütte im Winter</div>
-                            <div class="slideshow-meta" id="slideshowMeta">Bild 1 von 1</div>
-                            <div class="slideshow-controls">
-                                <button class="btn btn-secondary" type="button" onclick="prevSlideshowImage()">← Vorheriges Bild</button>
-                                <button class="btn btn-primary" type="button" onclick="nextSlideshowImage()">Nächstes Bild →</button>
-                            </div>
-                            <div class="slideshow-thumbs" id="slideshowThumbs"></div>
-                        </div>
-                        <div class="tip">
-                            <strong>Eigene Bilder hinzufügen</strong><br>
-                            Bilder vom Handy oder Rechner können direkt ausgewählt werden.
-                            <div class="upload-actions">
-                                <input id="slideshowUpload" type="file" accept="image/*" multiple>
-                                <button class="btn btn-secondary" id="clearSlideshowUploadsBtn" type="button" onclick="clearUploadedSlideshowImages()">Eigene lokale Bilder entfernen</button>
-                            </div>
-                            <div class="upload-help" id="slideshowUploadHelp">Tipp: Nach dem Hochladen erscheint das Bild in der Diashow.</div>
-                        </div>
-                        <div class="tip" id="slideshowUploadStatus" style="display:none;"></div>
-                    </div>
-                    <div id="belegungskalender" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>📅 Hüttenbelegung</h3>
-                        <div class="tip">
-                            Hier siehst du den aktuellen Belegungskalender der Hütte. Für eine Reservierungsanfrage kannst du direkt darunter eine vorbefüllte Nachricht senden, die danach von mir geprüft und freigegeben wird.
-                        </div>
-                        <iframe class="calendar-embed" src="https://calendar.google.com/calendar/embed?src=um4grget5rokgaok9gud4dp820%40group.calendar.google.com&ctz=Europe%2FBerlin" style="border: 0" width="800" height="600" frameborder="0" scrolling="no" title="Google Kalender zur Hüttenbelegung"></iframe>
-                        <div class="tip">
-                            <a class="map-link" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/embed?src=um4grget5rokgaok9gud4dp820%40group.calendar.google.com&ctz=Europe%2FBerlin">Kalender in Google Kalender öffnen</a>
-                        </div>
-
-                        <h3>Reservierungsanfrage</h3>
-                        <div class="tip">
-                            Der eingebettete Google-Kalender kann selbst keine Freigabeanfragen versenden. Über dieses Formular wird deshalb eine vorbefüllte WhatsApp-Nachricht an Manuel geöffnet.
-                        </div>
-                        <form class="reservation-form" onsubmit="sendReservationRequest(event)">
-                            <div class="reservation-field">
-                                <label for="reservationName">Name</label>
-                                <input id="reservationName" name="reservationName" type="text" required>
-                            </div>
-                            <div class="reservation-field">
-                                <label for="reservationGuests">Personen</label>
-                                <input id="reservationGuests" name="reservationGuests" type="number" min="1" max="10" required>
-                            </div>
-                            <div class="reservation-field">
-                                <label for="reservationArrival">Anreise</label>
-                                <input id="reservationArrival" name="reservationArrival" type="date" required>
-                            </div>
-                            <div class="reservation-field">
-                                <label for="reservationDeparture">Abreise</label>
-                                <input id="reservationDeparture" name="reservationDeparture" type="date" required>
-                            </div>
-                            <div class="reservation-field full-width">
-                                <label for="reservationMessage">Nachricht</label>
-                                <textarea id="reservationMessage" name="reservationMessage" placeholder="Optional: weitere Infos zur Anfrage"></textarea>
-                            </div>
-                            <div class="reservation-field full-width">
-                                <button class="btn btn-primary" type="submit">Reservierungsanfrage per WhatsApp senden</button>
-                            </div>
-                        </form>
-                    </div>
-                    <div id="notfall" style="display:none; margin-top:20px;">
-                        <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum Menü</button>
-                        <h3>🚨 Notfall</h3>
-
-                        <h3>Notrufnummern Österreich</h3>
-                        <div class="tip">
-                            <strong>112</strong> – Europäischer Notruf<br>
-                            <strong>122</strong> – Feuerwehr<br>
-                            <strong>133</strong> – Polizei<br>
-                            <strong>144</strong> – Rettung<br>
-                            <strong>140</strong> – Bergrettung
-                        </div>
-
-                        <h3>Krankenhaus in Lienz</h3>
-                        <div class="tip">
-                            <strong>BKH Lienz</strong><br>
-                            <strong>Adresse:</strong> Emanuel von Hibler-Straße 5, 9900 Lienz<br>
-                            <strong>Telefon:</strong> <a href="tel:+4348526060">+43 (0) 4852 606-0</a>
-                        </div>
-
-                        <h3>Kontakt vor Ort bei Problemsituationen</h3>
-                        <div class="tip">
-                            <strong>Martin Baumgartner</strong><br>
-                            <strong>Telefon:</strong> <a href="tel:+436643461632">+43 664 3461632</a><br>
-                            Hier ist auch ein Ersatzschlüssel hinterlegt.
-                        </div>
-                        <h3>Bei Wasserschaden (Rohrbruch in der Zuleitung)</h3>
-                        <div class="tip">
-                            <strong>Bei Wasserschaden:</strong> Wasserzuleitung abdrehen. Ihr findet den Schieber auf dem Zuweg zur Hütte. Die genaue Positon ist auf dem blauen Schild am Pfosten gezeigt - konkret: 80cm vor dem Pfosten und 1,8M rechts davon. Benötigt wird der blaue Vierkant-Schlüssel aus dem Keller.
-                            <img class="step-image inline-detail-image" src="bilder/optimized/deckel-wasserschieber-800.webp" loading="lazy" decoding="async" alt="Wasserschieber auf dem Zuweg zur Hütte">
-                            <img class="step-image inline-detail-image" src="bilder/optimized/schild-wasserschieber-800.webp" loading="lazy" decoding="async" alt="Position 80cm vor dem Pfosten 1,8m rechts davon">
-                        </div>
-
-                        <h3>Notfallausrüstung in der Hütte</h3>
-                        <ul>
-                            <li><strong>Schaum-Feuerlöscher:</strong> im WC im EG und im Vorraum im 1. Stock.<br>Im Traktorschuppen steht noch ein Pulverlöscher – der einzige frostsichere Löscher.</li>
-                            <li><strong>Feuermelder und CO-Melder:</strong> In allen Schlafräumen sind Feuermelder vorhanden, in der Stube zusätzlich ein CO-Melder. Bitte hilf mit, die Geräte an der Testtaste regelmäßig auf Funktion zu prüfen.</li>
-                            <li>
-                                <strong>Verbandskasten und Löschspray:</strong> im Eingangsbereich neben dem Skischuhtrockner. Das Löschspray ist superschnell einsatzbereit und die erste Option bei kleinen Bränden. (Im Gegensatz zu den Schaumlöschern ist es auch für Fettbrände geeignet.)
-                                <img class="step-image inline-detail-image" src="bilder/optimized/Vorraum_1_Hilfe_Löschspray.webp" loading="lazy" decoding="async" alt="Verbandskasten und Löschspray im Eingangsbereich neben dem Skischuhtrockner">
-                            </li>
-                            <li>
-                                <strong>Wasserschlauch (Keller):</strong> kann im Keller angeschlossen werden; dafür im Wasserschacht das Ventil öffnen.
-                                <img class="step-image inline-detail-image" src="bilder/optimized/Keller_Gartenwasser.webp" loading="lazy" decoding="async" alt="Wasserschlauch-Anschluss und Ventil im Keller">
-                            </li>
-                            <li>
-                                <strong>Notleiter (Strickleiter):</strong> für Brandfall verfügbar, um vom Balkon nach unten zu gelangen.
-                                <img class="step-image inline-detail-image" src="bilder/optimized/Aussen_Notleiter_Balkon.webp" loading="lazy" decoding="async" alt="Notleiter am Balkon für den Brandfall">
-                            </li>
-                        </ul>
-                    </div>
+        <!-- STEP 3: ALLGEMEIN -->
+        <div class="step-container" data-step="3">
+            <div id="allgemein">
+                <h2>🛠️ Allgemein</h2>
+                <div id="menubaum" style="background: #e6fffa; padding: 25px; border-radius: 12px;">
+                    <ul class="allgemein-links" style="font-size:1.2em;">
+                        <li><a href="#einrichtung" onclick="showAllgemeinSection('einrichtung')">🪑 Einrichtung</a></li>
+                        <li><a href="#wlan" onclick="showAllgemeinSection('wlan')">📶 WLAN</a></li>
+                        <li><a href="#internet" onclick="showAllgemeinSection('internet')">🌐 Internet</a></li>
+                        <li><a href="#beleuchtung" onclick="showAllgemeinSection('beleuchtung')">💡 Beleuchtung</a></li>
+                        <li><a href="#musik" onclick="showAllgemeinSection('musik')">🎵 Musik</a></li>
+                        <li><a href="#skischuhtrockner" onclick="showAllgemeinSection('skischuhtrockner')">👢
+                                Skischuhtrockner</a></li>
+                        <li><a href="#skibindung" onclick="showAllgemeinSection('skibindung')">⛷️ Skibindung
+                                einstellen</a></li>
+                        <li><a href="#hofladen" onclick="showAllgemeinSection('hofladen')">🧺 Hofladen</a></li>
+                        <li><a href="#diashow" onclick="showAllgemeinSection('diashow')">🖼️ Diashow</a></li>
+                        <li><a href="#belegungskalender" onclick="showAllgemeinSection('belegungskalender')">📅
+                                Belegungskalender</a></li>
+                        <li><a href="#muellkalender" onclick="showAllgemeinSection('muellkalender')">🗑️ Müll</a></li>
+                        <li><a href="#notfall" onclick="showAllgemeinSection('notfall')">🚨 Notfall</a></li>
+                    </ul>
                 </div>
+            </div>
+            <div id="wlan" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>📶 WLAN</h3>
+                <p>&emsp;<strong>SSID:</strong> FRITZ!Box 6890 TS</p>
+                <p>&emsp;<strong>Schlüssel:</strong> 2912 1972 0904 1977</p>
+                <div class="qr-box">
+                    <img src="WLAN/wlan-qr.png" alt="QR-Code für WLAN FRITZ!Box 6890 TS">
+                </div>
+                <ul>
+                    <li>Auf dem Smartphone die Kamera öffnen und den QR-Code scannen.</li>
+                    <li>Falls der Scan nicht funktioniert, SSID und Schlüssel manuell eingeben.</li>
+                </ul>
+            </div>
+            <div id="internet" style="padding: 20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>🌐 Internet</h3>
+                <p>
+                    <a class="btn btn-primary" target="_blank" rel="noopener noreferrer"
+                        href="https://selfcare.lidl-connect.at/credit#/bank">
+                        Lidl Connect: Guthaben aufladen
+                    </a>
+                </p>
+
+                <div class="tip">
+                    Nach Aufladung mit <strong>10 €</strong> steht das Internet für <strong>30 Tage</strong> zur
+                    Verfügung (<strong>ohne Datenbegrenzung</strong>). Bitte nur aufladen, wenn aktuell kein Internet
+                    funktioniert.
+                </div>
+
+                <h3>Kurzanleitung Aufladung (Lidl Connect AT)</h3>
+                <ol>
+                    <li>
+                        Button oben antippen und <strong>„via Online-Zahlung“</strong> → <strong>„einmalig
+                            aufladen“</strong> wählen. Als Rufnummer
+                        <strong id="lidl-phone">0043 690 20064153</strong> eingeben
+                        <button type="button" class="btn btn-secondary"
+                            style="margin-left: 6px; padding: 2px 8px; font-size: 0.85em;"
+                            onclick="copyLidlPhone(this)">
+                            Kopieren
+                        </button>.
+                    </li>
+                    <li>
+                        <strong>10 €</strong> auswählen und als Zahlungsart eine Kreditkarte angeben.
+                    </li>
+                </ol>
+
+                <p class="note">
+                    Das Internet steht nach wenigen Minuten automatisch zur Verfügung. Falls weiterhin keine Verbindung
+                    besteht, kurz den Router neu starten.
+                </p>
+            </div>
+
+            <script>
+                function copyLidlPhone(btn) {
+                    const number = '004369020064153';
+                    const originalText = btn.textContent;
+                    const done = () => {
+                        btn.textContent = 'Kopiert';
+                        setTimeout(() => { btn.textContent = originalText; }, 1800);
+                    };
+
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(number).then(done).catch(() => fallbackCopy(number, done));
+                    } else {
+                        fallbackCopy(number, done);
+                    }
+                }
+
+                function fallbackCopy(text, done) {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); done(); } finally { document.body.removeChild(ta); }
+                }
+            </script>
+            <div id="musik" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>🎵 Musik</h3>
+                <img src="bilder/optimized/Stube_Sonos.webp" alt="Sonos Lautsprecher in der Stube">
+                <p><a class="map-link" target="_blank" rel="noopener"
+                        href="https://www.sonos.com/de-de/controller-app">Sonos-App öffnen / installieren</a></p>
+                <p><a class="map-link" target="_blank" rel="noopener"
+                        href="https://www.sonos.com/de-de/guides/move?srsltid=AfmBOopFlb3SNO-lwerOJxauTg8T0PfQ2Lojj10ndpLPOSkhN4n57bxi">Original
+                        Sonos Move Anleitung</a></p>
+
+                <div class="tip">
+                    <strong>Vorhanden:</strong> 2x Sonos Move<br>
+                    <strong>Hinweis:</strong> Im Sonos-Konto ist <strong>Deezer</strong> bereits verknüpft.
+                </div>
+
+                <h3>Kurzanleitung (angelehnt an Sonos Move Guide)</h3>
+                <ul>
+                    <li><strong>1) Sonos-App öffnen</strong> und mit dem vorhandenen Konto anmelden.</li>
+                    <li><strong>2) WLAN nutzen:</strong> Beide Move im selben WLAN lassen.</li>
+                    <li><strong>3) Stereo aktivieren:</strong> In der Sonos-App ein <strong>Stereopaar</strong>
+                        erstellen (zwei gleiche Lautsprecher).</li>
+                    <li><strong>4) Musik starten:</strong> In der Sonos-App <strong>Deezer</strong> auswählen und
+                        abspielen.</li>
+                </ul>
+
+                <h3>Bluetooth-Betrieb (nur 1 Box)</h3>
+                <ul>
+                    <li>An der Rückseite die <strong>Modus-Taste</strong> drücken, bis Bluetooth aktiv ist.</li>
+                    <li>Am Smartphone Bluetooth öffnen und <strong>Move</strong> auswählen.</li>
+                    <li>Für das erste Pairing ggf. Modus-Taste länger drücken.</li>
+                    <li>Im Bluetooth-Modus spielt nur <strong>eine</strong> Box (kein Stereo-Paar).</li>
+                </ul>
+
+                <h3>Bedienelemente</h3>
+                <div class="diagram-grid">
+                    <img src="bilder/sonos-move-bedienelemente-oben.svg"
+                        alt="Schema der Bedienelemente auf der Oberseite der Sonos Move">
+                    <img src="bilder/sonos-move-anschlussfeld-rueckseite.svg"
+                        alt="Schema der Rückseite und Tasten der Sonos Move">
+                </div>
+                <ul>
+                    <li><strong>Oben:</strong> Lauter/Leiser, Play/Pause, Mikrofon-Taste.</li>
+                    <li><strong>Rückseite:</strong> Ein/Aus-Taste, Modus-Taste für WLAN/Bluetooth, Statusanzeige.</li>
+                    <li><strong>Laden:</strong> über Ladebasis oder kompatibles USB‑C-Ladegerät.</li>
+                </ul>
+            </div>
+            <div id="beleuchtung" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>💡 Beleuchtung (Philips Hue)</h3>
+                <img src="bilder/optimized/Stube_Hue_Bridge.webp" alt="Hue Bridge hinter dem Fernseher in der Stube">
+                <p><a class="map-link" target="_blank" rel="noopener"
+                        href="https://www.philips-hue.com/de-de/explore-hue/apps">Hue-App herunterladen</a></p>
+                <ul>
+                    <li>Hue-App auf dem Smartphone installieren und öffnen.</li>
+                    <li>Smartphone mit dem Hütten-WLAN verbinden.</li>
+                    <li>In der Hue-App „Bridge hinzufügen“ wählen und die gefundene Bridge auswählen.</li>
+                    <li>Zur Kopplung den runden Button auf der Bridge drücken. (Gerät rechts mit 3-LEDs unter dem
+                        Fernseher.)</li>
+                </ul>
+            </div>
+            <div id="skibindung" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>⛷️ Skibindung einstellen</h3>
+                <div class="tip">
+                    Der Z-Wert beschreibt, wann die Bindung auslöst. Er hängt u. a. von Körperdaten, Sohlenlänge und
+                    Fahrkönnen ab.
+                </div>
+                <div class="table-wrap">
+                    <table class="z-table" aria-label="Z-Wert-Tabelle nach ISO 11088 (Quelle: Fischer)">
+                        <thead>
+                            <tr>
+                                <th>Gewicht / Größe</th>
+                                <th>bis 250</th>
+                                <th>251–270</th>
+                                <th>271–290</th>
+                                <th>291–310</th>
+                                <th>311–330</th>
+                                <th>über 330</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10–13</td>
+                                <td>0,75</td>
+                                <td>0,75</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>–</td>
+                            </tr>
+                            <tr>
+                                <td>14–17</td>
+                                <td>1,00</td>
+                                <td>1,00</td>
+                                <td>0,75</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>–</td>
+                            </tr>
+                            <tr>
+                                <td>18–21</td>
+                                <td>1,50</td>
+                                <td>1,25</td>
+                                <td>1,00</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>–</td>
+                            </tr>
+                            <tr>
+                                <td>22–25</td>
+                                <td>1,75</td>
+                                <td>1,50</td>
+                                <td>1,50</td>
+                                <td>1,25</td>
+                                <td>–</td>
+                                <td>–</td>
+                            </tr>
+                            <tr>
+                                <td>26–30</td>
+                                <td>2,25</td>
+                                <td>2,00</td>
+                                <td>1,75</td>
+                                <td>1,50</td>
+                                <td>1,50</td>
+                                <td>–</td>
+                            </tr>
+                            <tr>
+                                <td>31–35</td>
+                                <td>2,75</td>
+                                <td>2,50</td>
+                                <td>2,25</td>
+                                <td>2,00</td>
+                                <td>1,75</td>
+                                <td>1,75</td>
+                            </tr>
+                            <tr>
+                                <td>36–41</td>
+                                <td>3,50</td>
+                                <td>3,00</td>
+                                <td>2,75</td>
+                                <td>2,50</td>
+                                <td>2,25</td>
+                                <td>2,00</td>
+                            </tr>
+                            <tr>
+                                <td>42–48 / &lt;148 cm</td>
+                                <td>–</td>
+                                <td>3,50</td>
+                                <td>3,00</td>
+                                <td>3,00</td>
+                                <td>2,75</td>
+                                <td>2,50</td>
+                            </tr>
+                            <tr>
+                                <td>49–57 / 149–157 cm</td>
+                                <td>–</td>
+                                <td>4,50</td>
+                                <td>4,00</td>
+                                <td>3,50</td>
+                                <td>3,50</td>
+                                <td>3,00</td>
+                            </tr>
+                            <tr>
+                                <td>58–66 / 158–166 cm</td>
+                                <td>–</td>
+                                <td>5,50</td>
+                                <td>5,00</td>
+                                <td>4,50</td>
+                                <td>4,00</td>
+                                <td>3,50</td>
+                            </tr>
+                            <tr>
+                                <td>67–78 / 167–178 cm</td>
+                                <td>–</td>
+                                <td>6,50</td>
+                                <td>6,00</td>
+                                <td>5,50</td>
+                                <td>5,00</td>
+                                <td>4,50</td>
+                            </tr>
+                            <tr>
+                                <td>79–94 / 179–194 cm</td>
+                                <td>–</td>
+                                <td>7,50</td>
+                                <td>7,00</td>
+                                <td>6,50</td>
+                                <td>6,00</td>
+                                <td>5,50</td>
+                            </tr>
+                            <tr>
+                                <td>ab 95 / &gt;195 cm</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>8,50</td>
+                                <td>8,00</td>
+                                <td>7,00</td>
+                                <td>6,50</td>
+                            </tr>
+                            <tr>
+                                <td>Erweiterung</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>10,00</td>
+                                <td>9,50</td>
+                                <td>8,50</td>
+                                <td>8,00</td>
+                            </tr>
+                            <tr>
+                                <td>Erweiterung</td>
+                                <td>–</td>
+                                <td>–</td>
+                                <td>11,00</td>
+                                <td>11,00</td>
+                                <td>10,00</td>
+                                <td>9,50</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tip">Für vollständige Details und Erklärungen bitte den Originalartikel öffnen.</div>
+            </div>
+            <div id="muellkalender" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>🗑️ Müll</h3>
+                <div class="tip">
+                    <a class="map-link" target="_blank" rel="noopener"
+                        href="https://maps.app.goo.gl/P1p2fLim8B7sbqJW6">Street View: Müllabgabe</a><br>
+                    Parkplatz links und Müllabgabe rechts.
+                </div>
+                <div class="tip">
+                    <strong>Termine in den kommenden 3 Wochen:</strong><br>
+                    <div id="nextMuellTermine" class="muell-termine">Wird berechnet ...</div>
+                </div>
+                <div class="tip">
+                    Die Mülltüten für die Sammelstelle liegen im <strong>Vorraum</strong> in einer der beiden
+                    Schubladen.<br>
+                    Bei der Sammelstelle werden <strong>nur bedruckte Müllsäcke</strong> angenommen.<br>
+                    Mit dem Kauf dieser Säcke ist die <strong>Müllgebühr bereits entrichtet</strong>.<br>
+                    Zusätzlich liegen <strong>neutrale Müllsäcke</strong> bereit, falls der Müll wegen der Abgabetermine
+                    mit nach Hause genommen werden muss.
+                </div>
+                <img class="step-image" src="bilder/optimized/bezahlte Mülltüten.webp" loading="lazy" decoding="async"
+                    alt="Bezahlte Mülltüten für die Sammelstelle">
+            </div>
+            <div id="skischuhtrockner" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>👢 Skischuhtrockner</h3>
+                <img src="https://oskari.at/cdn/shop/files/oskari-bora-10-elektrischer-schuhtrockner-fur-10-paar-schuhe-mit-warmluft-438700.jpg?v=1771843771"
+                    alt="Oskari BORA 10 Skischuhtrockner">
+                <div class="tip">
+                    Hinweis: Die <strong>Zeitschaltuhr befindet sich auf der rechten Geräteseite</strong>.
+                </div>
+                <img src="https://oskari.at/cdn/shop/files/Schalter_und_Uhr.jpg?v=1771948162"
+                    alt="Schalter und Zeitschaltuhr auf der rechten Geräteseite">
+            </div>
+            <div id="einrichtung" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>🪑 Einrichtung</h3>
+                <div class="tip">
+                    Übersicht der vorhandenen Einrichtung und Ausrüstung vor Ort. Bitte räume alles wieder an seinen
+                    Platz, bevor du gehst.
+                </div>
+
+                <h3>Wohnen &amp; Schlafen</h3>
+                <ul>
+                    <li>Schlafplatz für bis zu 10 Personen, optimal sind bis zu 8 Personen.</li>
+                    <li>Matratzen, Decken und Kopfkissen sind vorhanden.</li>
+                    <li>Bettbezug, Spannbettlaken bzw. Schlafsäcke bitte mitbringen.</li>
+                </ul>
+
+                <h3>Küche &amp; Essen</h3>
+                <ul>
+                    <li><strong>Komplette Kücheneinrichtung:</strong> Induktionsherd und Ofen, Mikrowelle, Thermomix,
+                        Kaffeevollautomat, 80-Liter-Boiler.</li>
+                </ul>
+
+                <h3>Im Erdgeschoss</h3>
+                <ul>
+                    <li>4-Bettzimmer<br>(2 Stockbetten, jeweils 80 x 200 cm), jeweils mit einer Schublade für private
+                        Dinge.</li>
+                    <li>1 Schlafsofa (190 x 200 cm) für bis zu 2 Personen.</li>
+                    <li>Unter der Treppe zum 1. OG befindet sich ein Weber Kugelgrill. Grillkohle, Eierbriketts und
+                        Anzünder solltest du mitbringen, falls du grillen willst.</li>
+                    <li>TV, Blu-ray und Apple TV mit Streaming-Optionen (Netflix, Prime, Disney, WOW – das Angebot kann
+                        sich ändern).</li>
+                    <li>Müllsäcke und Säcke für den Gelben Sack finden sich in den Schubladen der Garderobe im Vorraum.
+                        Dort liegen auch die Tischtennisschläger.</li>
+                </ul>
+                <img class="step-image" src="bilder/optimized/Stube_Fernbedienungen.webp" loading="lazy"
+                    decoding="async" alt="Fernbedienungen in der Stube für TV, Blu-ray und Apple TV">
+
+                <h3>Vorraum 1. Stock</h3>
+                <ul>
+                    <li>5 Liegestühle.<br><img class="step-image" src="bilder/optimized/Vorraum_OG_Liegestühle.webp"
+                            loading="lazy" decoding="async" alt="Liegestühle im Vorraum im 1. Stock"></li>
+                    <li>Werkzeug (alles, was man braucht).<br><img class="step-image"
+                            src="bilder/optimized/Vorraum_OG_Werkzeug.webp" loading="lazy" decoding="async"
+                            alt="Werkzeug im Vorraum im 1. Stock"></li>
+                    <li>Kraxe.<br><img class="step-image" src="bilder/optimized/Vorraum_OG_Kraxe.webp" loading="lazy"
+                            decoding="async" alt="Kraxe im Vorraum im 1. Stock"></li>
+                    <li>5 Rennrodel und Zipfelbobs. Wichtig: Solltest du beim Rodeln an einer Kneipe vorbeikommen, bitte
+                        die Schlitten mit den Schlössern gegen Diebstahl sichern. Der Code für die Schlösser ist 911.
+                    </li>
+                </ul>
+
+                <h3>Schlafstube im 1. Stock</h3>
+                <ul>
+                    <li>1 Doppelbett (140*200cm) und 2 Einzelbetten (100*200cm).</li>
+                    <li>Schreibtisch mit Bildschirm sowie USB-C-Dockingstation, Tastatur und Maus.</li>
+                </ul>
+
+                <h3>Im 1. Schuppen - Die Sauna</h3>
+                <ul>
+                    <li>Seit 2026 gibt es nun eine Sauna. Falls ihr die Nutzen wollt die Packliste um Badelatschen,
+                        Bademantel und Saunatücher und evtl. Saunaaufguss erweitern. </li>
+                    <div class="warn">Zu beachten ist dass der Boiler nicht gleichzeitig betrieben werden kann.
+                        (Sicherung fliegt) Falls das passiert einfach im Sicherungskasten wieder einschalten. Es kann
+                        die Hauptsicherung ganz unten oder die Boilersicherung betroffen sein. Nach der Nutzung bitte
+                        5-10 Minuten bei geöffneter Tür lüften um die Feuchtigkeit aus der Sauna zu bekommen.</div>
+                </ul>
+                <img class="step-image" src="bilder/optimized/sauna-800.webp" loading="lazy" decoding="async"
+                    alt="Sauna">
+
+                <h3>Im 2. Schuppen</h3>
+                <ul>
+                    <li>Frostschutz.</li>
+                    <li>Wikingerschach.</li>
+                </ul>
+
+                <h3>Im Traktorschuppen (letzter Schuppen)</h3>
+                <ul>
+                    <li>2 Paar Schneeschuhe.</li>
+                </ul>
+                <img class="step-image" src="bilder/optimized/Traktorschuppen_Schneeschuhe.jpeg" loading="lazy"
+                    decoding="async" alt="Schneeschuhe im Traktorschuppen">
+
+
+                <h3>Sanitär &amp; Reinigung</h3>
+                <ul>
+                    <li>WC, Handwaschbecken sowie Dusche.</li>
+                    <li>Fön.</li>
+                    <li>Reinigungsmittel (Allzweck, Bad, Boden)</li>
+                    <li>Besen, Wischer, Müllzubehör</li>
+                </ul>
+            </div>
+            <div id="hofladen" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>🧺 Hofladen</h3>
+                <div class="tip">
+                    Der Hofladen liegt direkt auf dem Weg und bietet regionale Produkte wie <strong>Brot, Butter, Milch,
+                        Eier und Speck</strong>.
+                </div>
+                <div class="tip">
+                    <a class="map-link" target="_blank" rel="noopener"
+                        href="https://maps.app.goo.gl/rtbaJyGkjqRjHjwn6">Street View: Hofladen</a><br>
+                    Bei Abholung nachts hängt Martina die Sachen an die untere Haustür. Links hineingehen, wo das untere
+                    Auto zu sehen ist. Tagsüber an der oberen Haustür klingeln.
+                </div>
+                <ul>
+                    <li><strong>Kontakt:</strong> Martina Baumgartner</li>
+                    <li><strong>Telefon:</strong> <a href="tel:+436606229013">+43 660 6229013</a></li>
+                    <li><strong>Adresse:</strong> Prappernitze 1, 9904 Thurn</li>
+                    <li><strong>Vorbestellung:</strong> per WhatsApp möglich.</li>
+                </ul>
+            </div>
+            <div id="diashow" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>🖼️ Diashow</h3>
+                <div class="tip">
+                    Hier findest du schöne Eindrücke von der Hütte und vom Zettersfeld.
+                </div>
+                <div class="tip" id="slideshowStorageHint">
+                    Eigene Bilder können direkt hochgeladen und mit allen geteilt werden.
+                </div>
+                <div class="tip" id="supabaseConfigHint">
+                    Neue Bilder erscheinen je nach Einstellung direkt oder erst nach Freigabe.
+                </div>
+                <div class="slideshow-frame">
+                    <div class="slideshow-stage">
+                        <img id="slideshowImage" src="bilder/optimized/Hütte_Winter.webp" alt="Diashow Bild der Hütte">
+                    </div>
+                    <div class="slideshow-caption" id="slideshowCaption">Hütte im Winter</div>
+                    <div class="slideshow-meta" id="slideshowMeta">Bild 1 von 1</div>
+                    <div class="slideshow-controls">
+                        <button class="btn btn-secondary" type="button" onclick="prevSlideshowImage()">← Vorheriges
+                            Bild</button>
+                        <button class="btn btn-primary" type="button" onclick="nextSlideshowImage()">Nächstes Bild
+                            →</button>
+                    </div>
+                    <div class="slideshow-thumbs" id="slideshowThumbs"></div>
+                </div>
+                <div class="tip">
+                    <strong>Eigene Bilder hinzufügen</strong><br>
+                    Bilder vom Handy oder Rechner können direkt ausgewählt werden.
+                    <div class="upload-actions">
+                        <input id="slideshowUpload" type="file" accept="image/*" multiple>
+                        <button class="btn btn-secondary" id="clearSlideshowUploadsBtn" type="button"
+                            onclick="clearUploadedSlideshowImages()">Eigene lokale Bilder entfernen</button>
+                    </div>
+                    <div class="upload-help" id="slideshowUploadHelp">Tipp: Nach dem Hochladen erscheint das Bild in der
+                        Diashow.</div>
+                </div>
+                <div class="tip" id="slideshowUploadStatus" style="display:none;"></div>
+            </div>
+            <div id="belegungskalender" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>📅 Hüttenbelegung</h3>
+                <div class="tip">
+                    Hier siehst du den aktuellen Belegungskalender der Hütte. Für eine Reservierungsanfrage kannst du
+                    direkt darunter eine vorbefüllte Nachricht senden, die danach von mir geprüft und freigegeben wird.
+                </div>
+                <iframe class="calendar-embed"
+                    src="https://calendar.google.com/calendar/embed?src=um4grget5rokgaok9gud4dp820%40group.calendar.google.com&ctz=Europe%2FBerlin"
+                    style="border: 0" width="800" height="600" frameborder="0" scrolling="no"
+                    title="Google Kalender zur Hüttenbelegung"></iframe>
+                <div class="tip">
+                    <a class="map-link" target="_blank" rel="noopener"
+                        href="https://calendar.google.com/calendar/embed?src=um4grget5rokgaok9gud4dp820%40group.calendar.google.com&ctz=Europe%2FBerlin">Kalender
+                        in Google Kalender öffnen</a>
+                </div>
+
+                <h3>Reservierungsanfrage</h3>
+                <div class="tip">
+                    Der eingebettete Google-Kalender kann selbst keine Freigabeanfragen versenden. Über dieses Formular
+                    wird deshalb eine vorbefüllte WhatsApp-Nachricht an Manuel geöffnet.
+                </div>
+                <form class="reservation-form" onsubmit="sendReservationRequest(event)">
+                    <div class="reservation-field">
+                        <label for="reservationName">Name</label>
+                        <input id="reservationName" name="reservationName" type="text" required>
+                    </div>
+                    <div class="reservation-field">
+                        <label for="reservationGuests">Personen</label>
+                        <input id="reservationGuests" name="reservationGuests" type="number" min="1" max="10" required>
+                    </div>
+                    <div class="reservation-field">
+                        <label for="reservationArrival">Anreise</label>
+                        <input id="reservationArrival" name="reservationArrival" type="date" required>
+                    </div>
+                    <div class="reservation-field">
+                        <label for="reservationDeparture">Abreise</label>
+                        <input id="reservationDeparture" name="reservationDeparture" type="date" required>
+                    </div>
+                    <div class="reservation-field full-width">
+                        <label for="reservationMessage">Nachricht</label>
+                        <textarea id="reservationMessage" name="reservationMessage"
+                            placeholder="Optional: weitere Infos zur Anfrage"></textarea>
+                    </div>
+                    <div class="reservation-field full-width">
+                        <button class="btn btn-primary" type="submit">Reservierungsanfrage per WhatsApp senden</button>
+                    </div>
+                </form>
+            </div>
+            <div id="notfall" style="display:none; margin-top:20px;">
+                <button class="btn btn-secondary section-back" onclick="showAllgemeinSection('menubaum')">← Zurück zum
+                    Menü</button>
+                <h3>🚨 Notfall</h3>
+
+                <h3>Notrufnummern Österreich</h3>
+                <div class="tip">
+                    <strong>112</strong> – Europäischer Notruf<br>
+                    <strong>122</strong> – Feuerwehr<br>
+                    <strong>133</strong> – Polizei<br>
+                    <strong>144</strong> – Rettung<br>
+                    <strong>140</strong> – Bergrettung
+                </div>
+
+                <h3>Krankenhaus in Lienz</h3>
+                <div class="tip">
+                    <strong>BKH Lienz</strong><br>
+                    <strong>Adresse:</strong> Emanuel von Hibler-Straße 5, 9900 Lienz<br>
+                    <strong>Telefon:</strong> <a href="tel:+4348526060">+43 (0) 4852 606-0</a>
+                </div>
+
+                <h3>Kontakt vor Ort bei Problemsituationen</h3>
+                <div class="tip">
+                    <strong>Martin Baumgartner</strong><br>
+                    <strong>Telefon:</strong> <a href="tel:+436643461632">+43 664 3461632</a><br>
+                    Hier ist auch ein Ersatzschlüssel hinterlegt.
+                </div>
+                <h3>Bei Wasserschaden (Rohrbruch in der Zuleitung)</h3>
+                <div class="tip">
+                    <strong>Bei Wasserschaden:</strong> Wasserzuleitung abdrehen. Ihr findet den Schieber auf dem Zuweg
+                    zur Hütte. Die genaue Positon ist auf dem blauen Schild am Pfosten gezeigt - konkret: 80cm vor dem
+                    Pfosten und 1,8M rechts davon. Benötigt wird der blaue Vierkant-Schlüssel aus dem Keller.
+                    <img class="step-image inline-detail-image" src="bilder/optimized/deckel-wasserschieber-800.webp"
+                        loading="lazy" decoding="async" alt="Wasserschieber auf dem Zuweg zur Hütte">
+                    <img class="step-image inline-detail-image" src="bilder/optimized/schild-wasserschieber-800.webp"
+                        loading="lazy" decoding="async" alt="Position 80cm vor dem Pfosten 1,8m rechts davon">
+                </div>
+
+                <h3>Notfallausrüstung in der Hütte</h3>
+                <ul>
+                    <li><strong>Schaum-Feuerlöscher:</strong> im WC im EG und im Vorraum im 1. Stock.<br>Im
+                        Traktorschuppen steht noch ein Pulverlöscher – der einzige frostsichere Löscher.</li>
+                    <li><strong>Feuermelder und CO-Melder:</strong> In allen Schlafräumen sind Feuermelder vorhanden, in
+                        der Stube zusätzlich ein CO-Melder. Bitte hilf mit, die Geräte an der Testtaste regelmäßig auf
+                        Funktion zu prüfen.</li>
+                    <li>
+                        <strong>Verbandskasten und Löschspray:</strong> im Eingangsbereich neben dem Skischuhtrockner.
+                        Das Löschspray ist superschnell einsatzbereit und die erste Option bei kleinen Bränden. (Im
+                        Gegensatz zu den Schaumlöschern ist es auch für Fettbrände geeignet.)
+                        <img class="step-image inline-detail-image"
+                            src="bilder/optimized/Vorraum_1_Hilfe_Löschspray.webp" loading="lazy" decoding="async"
+                            alt="Verbandskasten und Löschspray im Eingangsbereich neben dem Skischuhtrockner">
+                    </li>
+                    <li>
+                        <strong>Wasserschlauch (Keller):</strong> kann im Keller angeschlossen werden; dafür im
+                        Wasserschacht das Ventil öffnen.
+                        <img class="step-image inline-detail-image" src="bilder/optimized/Keller_Gartenwasser.webp"
+                            loading="lazy" decoding="async" alt="Wasserschlauch-Anschluss und Ventil im Keller">
+                    </li>
+                    <li>
+                        <strong>Notleiter (Strickleiter):</strong> für Brandfall verfügbar, um vom Balkon nach unten zu
+                        gelangen.
+                        <img class="step-image inline-detail-image" src="bilder/optimized/Aussen_Notleiter_Balkon.webp"
+                            loading="lazy" decoding="async" alt="Notleiter am Balkon für den Brandfall">
+                    </li>
+                </ul>
+            </div>
+        </div>
         <!-- STEP 0: ANREISE -->
         <div class="step-container active" data-step="0">
             <div id="anreise">
                 <h2>🚗 Anreise</h2>
-                <div id="anreise-adresse" style="background: #e6fffa; padding: 25px; border-radius: 12px; text-align: center; font-size: 1.4em; font-weight: bold;">
+                <div id="anreise-adresse"
+                    style="background: #e6fffa; padding: 25px; border-radius: 12px; text-align: center; font-size: 1.4em; font-weight: bold;">
                     🏔️ Hütte Lienz<br>
                     <span style="font-size: 1.3em;">Zettersfeld 14</span><br>
                     9904 Thurn, Österreich
                 </div>
                 <p style="text-align: center;">
-                    <a href="https://maps.google.com/?q=Zettersfeld+14,9904+Thurn" class="map-link" target="_blank">🗺️ Google Maps</a>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=Zettersfeld+14,9904+Thurn" class="map-link" target="_blank">📱 Navigation</a>
+                    <a href="https://maps.google.com/?q=Zettersfeld+14,9904+Thurn" class="map-link" target="_blank">🗺️
+                        Google Maps</a>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Zettersfeld+14,9904+Thurn"
+                        class="map-link" target="_blank">📱 Navigation</a>
                 </p>
             </div>
             <div id="anreise-fussweg">
-                <img class="step-image" src="bilder/optimized/Aussen_Bild_Hütte.webp" loading="lazy" decoding="async" alt="Außenansicht der Hütte im Winter">
+                <img class="step-image" src="bilder/optimized/Aussen_Bild_Hütte.webp" loading="lazy" decoding="async"
+                    alt="Außenansicht der Hütte im Winter">
                 <h3>🪨 Fußweg vom Sporthotel</h3>
-                <img class="step-image" src="bilder/optimized/luftaufnahme-weg-800.webp" srcset="bilder/optimized/luftaufnahme-weg-800.webp 800w, bilder/optimized/luftaufnahme-weg-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 820px" loading="lazy" decoding="async" alt="Fußweg">
+                <img class="step-image" src="bilder/optimized/luftaufnahme-weg-800.webp"
+                    srcset="bilder/optimized/luftaufnahme-weg-800.webp 800w, bilder/optimized/luftaufnahme-weg-1600.webp 1600w"
+                    sizes="(max-width: 768px) 100vw, 820px" loading="lazy" decoding="async" alt="Fußweg">
                 <div class="tip">
                     💡 Vom Parkplatz zur Hütte sind es 5 bis 7 Minuten zu Fuß.<br>
                     Da dabei etwa 40 Höhenmeter zu bewältigen sind, bitte nicht zu schwer packen.<br>
-                    Praktisch sind hier Rucksäcke; für Klappboxen oder Bierkästen gibt es eine Kraxe oben im Vorraum gleich links.<br>
+                    Praktisch sind hier Rucksäcke; für Klappboxen oder Bierkästen gibt es eine Kraxe oben im Vorraum
+                    gleich links.<br>
                     Bei viel Neuschnee können Gamaschen und Schneeschuhe helfen.<br>
                     <strong>Kommt ihr nachts an, denkt an Stirnlampen!</strong>
                 </div>
                 <div class="warn">
-                    ⚠️ Die letzten 10 km führen über eine <strong>mautpflichtige Bergstraße</strong>. (9 € bzw. 25 € pro Woche)<br>
+                    ⚠️ Die letzten 10 km führen über eine <strong>mautpflichtige Bergstraße</strong>. (9 € bzw. 25 € pro
+                    Woche)<br>
                     Von <strong>Oktober bis April</strong> solltet ihr <strong>Schneeketten dabei haben</strong>.
                 </div>
             </div>
             <div id="anreise-heizung">
                 <h3>🔥 Heizung aus der Ferne einschalten</h3>
-                <img class="step-image" src="bilder/optimized/Stube_Mill_Heizung_Sofa.webp" loading="lazy" decoding="async" alt="Mill Heizung neben dem Sofa in der Stube">
+                <img class="step-image" src="bilder/optimized/Stube_Mill_Heizung_Sofa.webp" loading="lazy"
+                    decoding="async" alt="Mill Heizung neben dem Sofa in der Stube">
                 <div class="tip">
-                    Es gibt 2 Elektroheizkörper der Marke Mill. Ich kann diese 10 Stunden vor eurer Ankunft einschalten.<br><br>
+                    Es gibt 2 Elektroheizkörper der Marke Mill. Ich kann diese 10 Stunden vor eurer Ankunft
+                    einschalten.<br><br>
                     <strong>Alternativ:</strong><br>
-                    <a class="map-link" target="_blank" rel="noopener" href="https://millnorway.de/mill-app/">Mill-App Infos / Download</a><br>
+                    <a class="map-link" target="_blank" rel="noopener" href="https://millnorway.de/mill-app/">Mill-App
+                        Infos / Download</a><br>
                     Die Zugangsdaten bei Bedarf anfragen.
                 </div>
             </div>
@@ -996,72 +1491,114 @@
             <div id="strom">
                 <h3>1) Sicherungskasten prüfen</h3>
                 <ul>
-                    <li>Der Sicherungskasten befindet sich außen. Der Schlüssel liegt auf dem Esstisch. <br>Wichtig: Prüfe, dass die Boilersicherung ausgeschaltet ist (wie auf dem Bild gezeigt). Im Gegensatz zu früher wird bei der Abreise nur noch die Boiler-Sicherung abgeschaltet. </li>
+                    <li>Der Sicherungskasten befindet sich außen. Der Schlüssel liegt auf dem Esstisch. <br>Wichtig:
+                        Prüfe, dass die Boilersicherung ausgeschaltet ist (wie auf dem Bild gezeigt). Im Gegensatz zu
+                        früher wird bei der Abreise nur noch die Boiler-Sicherung abgeschaltet. </li>
                 </ul>
-                <img class="step-image" src="bilder/optimized/Sicherungskasten_Ankunft.webp" loading="lazy" decoding="async" alt="Sicherungskasten für den Schritt Ankunft">
-                <div class="warn">🔴 <strong>Wichtig: Prüfe, dass die Boilersicherung ausgeschaltet ist (wie auf dem Bild gezeigt). Im Gegensatz zu früher wird bei der Abreise nur noch die Boiler-Sicherung abgeschaltet. </strong></div>
+                <img class="step-image" src="bilder/optimized/Sicherungskasten_Ankunft.webp" loading="lazy"
+                    decoding="async" alt="Sicherungskasten für den Schritt Ankunft">
+                <div class="warn">🔴 <strong>Wichtig: Prüfe, dass die Boilersicherung ausgeschaltet ist (wie auf dem
+                        Bild gezeigt). Im Gegensatz zu früher wird bei der Abreise nur noch die Boiler-Sicherung
+                        abgeschaltet. </strong></div>
             </div>
             <div id="wasser" class="split-checklist">
                 <div class="split-text">
                     <h3>2) Wasser-Auslassstellen schließen</h3>
                     <ul>
-                        <li>Wasserhähne in Küche, Bad und Dusche schließen. In der Dusche den Schlauch samt Dichtung montieren. Im WC den Keil aus dem Spülkasten entfernen.</li>
+                        <li>Wasserhähne in Küche, Bad und Dusche schließen. In der Dusche den Schlauch samt Dichtung
+                            montieren. Im WC den Keil aus dem Spülkasten entfernen.</li>
                     </ul>
-                    <div class="warn">🔴 <strong>Das Kugelventil am Boiler sollte bereits geschlossen und die Abschlusskappe verschlossen sein.</strong></div>
+                    <div class="warn">🔴 <strong>Das Kugelventil am Boiler sollte bereits geschlossen und die
+                            Abschlusskappe verschlossen sein.</strong></div>
                 </div>
                 <div class="split-media">
-                    <img class="step-image" src="bilder/optimized/Boiler_Entleerung_zu.webp" loading="lazy" decoding="async" alt="Boiler Entleerung geschlossen">
-                    <img class="step-image" src="bilder/optimized/Dusche_Schlauch_Abreise.jpeg" loading="lazy" decoding="async" alt="Duschschlauch montiert">
+                    <img class="step-image" src="bilder/optimized/Boiler_Entleerung_zu.webp" loading="lazy"
+                        decoding="async" alt="Boiler Entleerung geschlossen">
+                    <img class="step-image" src="bilder/optimized/Dusche_Schlauch_Abreise.jpeg" loading="lazy"
+                        decoding="async" alt="Duschschlauch montiert">
                 </div>
             </div>
             <div id="wasser-aufdrehen">
                 <h3>3) Wasser aufdrehen</h3>
                 <ul>
-                    <li><strong>Weiter geht es im Keller.</strong> Öffne dazu die Bodenklappe im Vorraum bei der Eingangstür und steige hinunter.<br><br>
-                    Der frostsichere Wasserbereich befindet sich unter der Klappe gegenüber der Leiter.<br><br>
-                    <strong>Im Sommer:</strong> Bringe das grün markierte Ventil in die gezeigte Stellung.<br>
-                    <strong>Im Winter:</strong> Das grün markierte Ventil steht bereits richtig. Öffne zusätzlich das Hauptventil, indem du das Metallrad gegen den Uhrzeigersinn vollständig aufdrehst.<br><br>
-                    Du hörst dabei, wie sich die Leitungen mit Wasser füllen.</li>
+                    <li><strong>Weiter geht es im Keller.</strong> Öffne dazu die Bodenklappe im Vorraum bei der
+                        Eingangstür und steige hinunter.<br><br>
+                        Der frostsichere Wasserbereich befindet sich unter der Klappe gegenüber der Leiter.<br><br>
+                        <strong>Im Sommer:</strong> Bringe das grün markierte Ventil in die gezeigte Stellung.<br>
+                        <strong>Im Winter:</strong> Das grün markierte Ventil steht bereits richtig. Öffne zusätzlich
+                        das Hauptventil, indem du das Metallrad gegen den Uhrzeigersinn vollständig aufdrehst.<br><br>
+                        Du hörst dabei, wie sich die Leitungen mit Wasser füllen.
+                    </li>
                 </ul>
-                <img class="step-image" src="bilder/optimized/Keller_collage.webp" loading="lazy" decoding="async" alt="Kelleransicht mit Wasserventilen und Hauptventil">
-                <ul><li>Deckel schließen, damit ist im Keller alles erledigt.</li></ul>
+                <img class="step-image" src="bilder/optimized/Keller_collage.webp" loading="lazy" decoding="async"
+                    alt="Kelleransicht mit Wasserventilen und Hauptventil">
+                <ul>
+                    <li>Deckel schließen, damit ist im Keller alles erledigt.</li>
+                </ul>
             </div>
             <div id="boiler">
                 <h3>4) Boiler in Betrieb nehmen</h3>
                 <div class="tip">
                     Aktuell ist der 80-l-Warmwasserboiler komplett leer.<br><br>
-                    Um ihn zu füllen, drehe in Küche und Bad das Warmwasser auf. Dadurch fließt kaltes Wasser in den Boiler und verdrängt die Luft.<br><br>
+                    Um ihn zu füllen, drehe in Küche und Bad das Warmwasser auf. Dadurch fließt kaltes Wasser in den
+                    Boiler und verdrängt die Luft.<br><br>
                     Der Boiler ist vollständig gefüllt, sobald an den Entnahmestellen Wasser austritt.<br><br>
-                    <strong>Erst dann</strong> darf die Sicherung <strong>Boiler</strong> im Sicherungskasten eingeschaltet werden. Stelle anschließend am Boiler <strong>ECO</strong> ein und drücke den rechteckigen Knopf.<br><br>
+                    <strong>Erst dann</strong> darf die Sicherung <strong>Boiler</strong> im Sicherungskasten
+                    eingeschaltet werden. Stelle anschließend am Boiler <strong>ECO</strong> ein und drücke den
+                    rechteckigen Knopf.<br><br>
                     Ein oranges Licht zeigt an, dass nun Warmwasser aufbereitet wird.
                 </div>
-                <img class="step-image" src="bilder/optimized/Aussen_Sicherungskasten_Ankunft.webp" loading="lazy" decoding="async" alt="Sicherungskasten mit eingeschalteter Boiler-Sicherung">
-                <img class="step-image" src="bilder/optimized/Küche_Boiler_Bedienfeld.jpeg" loading="lazy" decoding="async" alt="Boiler Bedienfeld in der Küche">
-                <div class="warn">🔴 <strong>Achtung: Leuchtet das orangene Licht am Boiler, darf die Boost-Funktion am Induktionsherd nicht benutzt werden, da sonst eine Sicherung auslöst. Sollte dies passieren, einfach die Sicherung wieder einlegen.</strong></div>
+                <img class="step-image" src="bilder/optimized/Aussen_Sicherungskasten_Ankunft.webp" loading="lazy"
+                    decoding="async" alt="Sicherungskasten mit eingeschalteter Boiler-Sicherung">
+                <img class="step-image" src="bilder/optimized/Küche_Boiler_Bedienfeld.jpeg" loading="lazy"
+                    decoding="async" alt="Boiler Bedienfeld in der Küche">
+                <div class="warn">🔴 <strong>Achtung: Leuchtet das orangene Licht am Boiler, darf die Boost-Funktion am
+                        Induktionsherd nicht benutzt werden, da sonst eine Sicherung auslöst. Sollte dies passieren,
+                        einfach die Sicherung wieder einlegen.</strong></div>
             </div>
             <div id="ofen">
                 <h3>5) Ofen in Betrieb nehmen</h3>
                 <ul>
-                    <li><strong>Als Nächstes zünden wir den Ofen an.</strong> Öffne dazu die untere Klappe und gegebenenfalls den Ascherückhalt. Zünde dann das Zeitungspapier mit dem bereitliegenden Feuerzeug an.</li>
-                    <li>Nur bei extrem viel Schnee prüfen, ob der Kamin auf dem Dach frei ist. Falls er zugeschneit sein sollte, muss er freigegraben werden. Das ist allerdings nur sehr selten nötig.</li>
-                    <li>Holz und Koks stehen bereit. Nachschub gibt es im 2. und 3. Schuppen, der Schlüssel liegt bereit. Sollten im Schuppen keine Koks mehr vorhanden sein, bitte einen Sack hinter der Hütte nachfüllen.</li>
-                    <li>Zum Anzünden des Ofens kannst du Zeitungspapier, Fichtenzapfen oder spezielle Anzünder verwenden. Darüber zuerst kleineres Holz aufschichten, danach erst größere Stücke. Die untere Klappe erst schließen, wenn der Ofen richtig brennt.</li>
-                    <li>Das Heizen mit Koks bedarf etwas Erfahrung: Bevor du mit Koks heizt, sollte bereits Glut vorhanden sein. Ich fülle zuerst eine Seite mit Holz und beginne daneben, Koks in Schichten aufzufüllen. Nicht zu viel auf einmal. Hilfreich ist es auch, die Asche mit dem Schürhaken am Ring rechts unten in die Aschebox zu transportieren, um für ausreichend Zuluft zu sorgen. Sollten am nächsten Morgen unverbrannte Koks übrig bleiben, diese in den Zinkeimer füllen und wiederverwenden.</li>
-                    <li>Die Aschebox kannst du gegenüber den Schuppen in die Aschetonne entleeren. Bitte das Sieb verwenden und unverbrannte Koks unbedingt trennen und wiederverwenden. Die Asche wird in der Natur verteilt, Koks sind dafür nicht geeignet.</li>
+                    <li><strong>Als Nächstes zünden wir den Ofen an.</strong> Öffne dazu die untere Klappe und
+                        gegebenenfalls den Ascherückhalt. Zünde dann das Zeitungspapier mit dem bereitliegenden
+                        Feuerzeug an.</li>
+                    <li>Nur bei extrem viel Schnee prüfen, ob der Kamin auf dem Dach frei ist. Falls er zugeschneit sein
+                        sollte, muss er freigegraben werden. Das ist allerdings nur sehr selten nötig.</li>
+                    <li>Holz und Koks stehen bereit. Nachschub gibt es im 2. und 3. Schuppen, der Schlüssel liegt
+                        bereit. Sollten im Schuppen keine Koks mehr vorhanden sein, bitte einen Sack hinter der Hütte
+                        nachfüllen.</li>
+                    <li>Zum Anzünden des Ofens kannst du Zeitungspapier, Fichtenzapfen oder spezielle Anzünder
+                        verwenden. Darüber zuerst kleineres Holz aufschichten, danach erst größere Stücke. Die untere
+                        Klappe erst schließen, wenn der Ofen richtig brennt.</li>
+                    <li>Das Heizen mit Koks bedarf etwas Erfahrung: Bevor du mit Koks heizt, sollte bereits Glut
+                        vorhanden sein. Ich fülle zuerst eine Seite mit Holz und beginne daneben, Koks in Schichten
+                        aufzufüllen. Nicht zu viel auf einmal. Hilfreich ist es auch, die Asche mit dem Schürhaken am
+                        Ring rechts unten in die Aschebox zu transportieren, um für ausreichend Zuluft zu sorgen.
+                        Sollten am nächsten Morgen unverbrannte Koks übrig bleiben, diese in den Zinkeimer füllen und
+                        wiederverwenden.</li>
+                    <li>Die Aschebox kannst du gegenüber den Schuppen in die Aschetonne entleeren. Bitte das Sieb
+                        verwenden und unverbrannte Koks unbedingt trennen und wiederverwenden. Die Asche wird in der
+                        Natur verteilt, Koks sind dafür nicht geeignet.</li>
                 </ul>
             </div>
             <div id="eheizung">
                 <h3>6) E-Heizung abbauen</h3>
                 <ul>
-                    <li>Die vorhandene E-Heizung ausschalten und abkühlen lassen. Danach kannst du sie zur Seite stellen.</li>
-                    <li>Sollte es zu Beginn sehr kalt sein, kannst du den Ofen und die E-Heizungen parallel verwenden. Bedenke die Stromkosten!</li>
+                    <li>Die vorhandene E-Heizung ausschalten und abkühlen lassen. Danach kannst du sie zur Seite
+                        stellen.</li>
+                    <li>Sollte es zu Beginn sehr kalt sein, kannst du den Ofen und die E-Heizungen parallel verwenden.
+                        Bedenke die Stromkosten!</li>
                 </ul>
             </div>
             <div id="muelltueten-vorbereiten">
                 <h3>7) Mülltüten vorbereiten</h3>
                 <div class="tip">
-                    In der Garderobe im Vorraum gibt es zwei Schubladen. Dort findest du Mülltüten und Säcke für den Gelben Sack. Prüfe im Müllkalender, ob du die Möglichkeit hast, deinen Müll zu den Öffnungszeiten abzugeben. Ist das nicht der Fall, verwende bitte die normalen Mülltüten und nimm den Müll wieder mit.<br><br>
-                    Eine Option sind auch Abgabestellen in Lienz. Im Ofen kann Papier und Kompost in kleinen Mengen verbrannt werden.
+                    In der Garderobe im Vorraum gibt es zwei Schubladen. Dort findest du Mülltüten und Säcke für den
+                    Gelben Sack. Prüfe im Müllkalender, ob du die Möglichkeit hast, deinen Müll zu den Öffnungszeiten
+                    abzugeben. Ist das nicht der Fall, verwende bitte die normalen Mülltüten und nimm den Müll wieder
+                    mit.<br><br>
+                    Eine Option sind auch Abgabestellen in Lienz. Im Ofen kann Papier und Kompost in kleinen Mengen
+                    verbrannt werden.
                 </div>
             </div>
         </div>
@@ -1073,26 +1610,32 @@
             </div>
             <div id="abreise-strom-boiler" class="final-checklist split-checklist">
                 <div class="split-text">
-                    <div class="warn">Lass den Ofen am Abreisetag rechtzeitig ausgehen. Nur so kann er auch für den nächsten Besucher vorbereitet werden. Lass das Türchen ggf. offen, damit noch vorhandene Glut schnell abbrennt.</div>
+                    <div class="warn">Lass den Ofen am Abreisetag rechtzeitig ausgehen. Nur so kann er auch für den
+                        nächsten Besucher vorbereitet werden. Lass das Türchen ggf. offen, damit noch vorhandene Glut
+                        schnell abbrennt.</div>
                     <h3>1) Strom Boiler ausschalten</h3>
                     <p>Schalte den Boiler am Bedienfeld aus. (Der weiße Punkt zeigt nach oben.)</p>
                 </div>
                 <div class="split-media">
-                    <img class="step-image" src="bilder/optimized/Küche_Boiler_aus_2.webp" loading="lazy" decoding="async" alt="Boiler in ausgeschaltetem Zustand in der Küche">
-                        <div class="tip">Schalte nun die Boilersicherung aus. Danach sind wir beim Sicherungskasten fertig. Lege den Schlüssel auf den Esstisch.</div>
-                    <img class="step-image" src="bilder/optimized/Aussen_Sicherungskasten_Abreise.webp" loading="lazy" decoding="async" alt="Sicherungskasten bei der Abreise mit ausgeschalteter Boiler-Sicherung">
+                    <img class="step-image" src="bilder/optimized/Küche_Boiler_aus_2.webp" loading="lazy"
+                        decoding="async" alt="Boiler in ausgeschaltetem Zustand in der Küche">
+                    <div class="tip">Schalte nun die Boilersicherung aus. Danach sind wir beim Sicherungskasten fertig.
+                        Lege den Schlüssel auf den Esstisch.</div>
+                    <img class="step-image" src="bilder/optimized/Aussen_Sicherungskasten_Abreise.webp" loading="lazy"
+                        decoding="async" alt="Sicherungskasten bei der Abreise mit ausgeschalteter Boiler-Sicherung">
                 </div>
             </div>
             <div id="abreise-endreinigung" class="final-checklist">
                 <h3>2) Endreinigung</h3>
                 <ul>
-                        <li>Spüle das Geschirr, trockne es ab und räume es weg.</li>
-                        <li>Wische Tische, Arbeitsflächen und Herd sauber.</li>
-                        <li>Sauge und wische den Boden.</li>
-                        <li>Reinige Waschbecken, WC und Dusche.</li>
-                        <li>Räume Verderbliches aus Kühlschrank und Gefrierschrank und hinterlasse beides sauber.</li>
+                    <li>Spüle das Geschirr, trockne es ab und räume es weg.</li>
+                    <li>Wische Tische, Arbeitsflächen und Herd sauber.</li>
+                    <li>Sauge und wische den Boden.</li>
+                    <li>Reinige Waschbecken, WC und Dusche.</li>
+                    <li>Räume Verderbliches aus Kühlschrank und Gefrierschrank und hinterlasse beides sauber.</li>
                 </ul>
-                <div class="warn">Wichtig: Lege jeweils ein großes Schneidbrett in Kühlschrank und Gefrierschrank, damit die Türen offen bleiben.</div>
+                <div class="warn">Wichtig: Lege jeweils ein großes Schneidbrett in Kühlschrank und Gefrierschrank, damit
+                    die Türen offen bleiben.</div>
             </div>
             <div id="abreise-wasser-abdrehen" class="final-checklist split-checklist">
                 <div class="split-text">
@@ -1104,40 +1647,54 @@
                     </ul>
                 </div>
                 <div class="split-media">
-                    <img class="step-image" src="bilder/optimized/Keller_Wasseranschluss_zu.webp" loading="lazy" decoding="async" alt="Wasseranschluss im Keller geschlossen">
+                    <img class="step-image" src="bilder/optimized/Keller_Wasseranschluss_zu.webp" loading="lazy"
+                        decoding="async" alt="Wasseranschluss im Keller geschlossen">
                 </div>
             </div>
             <div id="abreise-boiler-entleeren" class="final-checklist split-checklist">
                 <div class="split-text">
                     <h3>4) Boiler entleeren</h3>
                     <div class="warn">Im Winter muss der Boiler entleert werden.</div>
-                    <div class="tip">Schraube die Abschlusskappe unterhalb des Boilers ab. Befestige den orangenen Schlauch, welcher im Abtropfbereich des Spülbeckens liegen sollte, und öffne das Ablassventil.</div>
+                    <div class="tip">Schraube die Abschlusskappe unterhalb des Boilers ab. Befestige den orangenen
+                        Schlauch, welcher im Abtropfbereich des Spülbeckens liegen sollte, und öffne das Ablassventil.
+                    </div>
                     <div class="tip">Öffne an allen Entnahmestellen die Wasserhähne in Position Warmwasser.</div>
-                    <div class="tip">Fülle warmes Wasser auch in einen Putzeimer. Das warme Wasser kommt gegen Ende der Entleerungsprozedur.</div>
+                    <div class="tip">Fülle warmes Wasser auch in einen Putzeimer. Das warme Wasser kommt gegen Ende der
+                        Entleerungsprozedur.</div>
                 </div>
                 <div class="split-media">
-                    <img class="step-image" src="bilder/optimized/Küche_Boiler_entleeren.webp" loading="lazy" decoding="async" alt="Boiler beim Entleeren">
+                    <img class="step-image" src="bilder/optimized/Küche_Boiler_entleeren.webp" loading="lazy"
+                        decoding="async" alt="Boiler beim Entleeren">
                 </div>
             </div>
             <div id="abreise-ofen" class="final-checklist">
                 <h3>5) Ofen vorbereiten</h3>
                 <ul>
-                    <li>Sobald der Ofen vollständig abgekühlt ist, schütte die Asche aus und befördere die verbleibende Asche mit dem Schürhaken aus dem Brennraum in die Aschebox.</li>
-                    <li>Leere die Asche in das Aschefass gegenüber den Schuppen. Sollte beim Durchsieben Koks übrig bleiben, stelle ihn im Zinkeimer vor der Hütte ab.</li>
+                    <li>Sobald der Ofen vollständig abgekühlt ist, schütte die Asche aus und befördere die verbleibende
+                        Asche mit dem Schürhaken aus dem Brennraum in die Aschebox.</li>
+                    <li>Leere die Asche in das Aschefass gegenüber den Schuppen. Sollte beim Durchsieben Koks übrig
+                        bleiben, stelle ihn im Zinkeimer vor der Hütte ab.</li>
                 </ul>
-                <img class="step-image" src="bilder/optimized/Stube_Ofen_fertig.webp" loading="lazy" decoding="async" alt="Vorbereiteter Ofen in der Stube">
-                <div class="tip">Bereite nun den Ofen vor. Lege ein Feuerzeug, einen Träger Holz sowie einen Kokseimer bereit.</div>
+                <img class="step-image" src="bilder/optimized/Stube_Ofen_fertig.webp" loading="lazy" decoding="async"
+                    alt="Vorbereiteter Ofen in der Stube">
+                <div class="tip">Bereite nun den Ofen vor. Lege ein Feuerzeug, einen Träger Holz sowie einen Kokseimer
+                    bereit.</div>
             </div>
             <div id="abreise-eheizung" class="final-checklist split-checklist">
                 <div class="split-text">
                     <h3>6) E-Heizung aufstellen</h3>
                     <p>Stecke eine E-Heizung unterhalb des Bad-Lichtschalters ein.</p>
-                    <p>Stelle die zweite E-Heizung mittig in der Stube auf. Verwende die Steckdose wie im Bild gezeigt.</p>
-                    <div class="warn">Wichtig: Es darf nichts auf den Heizungen abgelegt werden. Auch müssen diese genügend Abstand zur Umgebung haben. Die Heizung muss eingeschaltet sein und auf 5 Grad eingestellt werden. Hast du die Mill-App installiert, kannst du auch sicherstellen, dass keine Timer-Programme programmiert sind.</div>
+                    <p>Stelle die zweite E-Heizung mittig in der Stube auf. Verwende die Steckdose wie im Bild gezeigt.
+                    </p>
+                    <div class="warn">Wichtig: Es darf nichts auf den Heizungen abgelegt werden. Auch müssen diese
+                        genügend Abstand zur Umgebung haben. Die Heizung muss eingeschaltet sein und auf 5 Grad
+                        eingestellt werden. Hast du die Mill-App installiert, kannst du auch sicherstellen, dass keine
+                        Timer-Programme programmiert sind.</div>
                     <p>Öffne die Luke zur Schlafstube, damit auch dort Wärme hingelangen kann.</p>
                 </div>
                 <div class="split-media">
-                    <img class="step-image" src="bilder/optimized/Stube_Mill_Heizungen.webp" loading="lazy" decoding="async" alt="Mill Heizungen in der Stube">
+                    <img class="step-image" src="bilder/optimized/Stube_Mill_Heizungen.webp" loading="lazy"
+                        decoding="async" alt="Mill Heizungen in der Stube">
                 </div>
             </div>
             <div id="abreise-kaffeemaschine" class="final-checklist">
@@ -1150,31 +1707,41 @@
                     <li>Warte, bis kein Dampf mehr austritt.</li>
                     <li>Schalte die Maschine an der Rückseite (Mitte) aus.</li>
                 </ul>
-                <img class="step-image" src="bilder/optimized/Küche_Boiler_Kaffeemaschine_frostsicher.webp" loading="lazy" decoding="async" alt="Kaffeemaschine und Boiler frostsicher vorbereitet">
+                <img class="step-image" src="bilder/optimized/Küche_Boiler_Kaffeemaschine_frostsicher.webp"
+                    loading="lazy" decoding="async" alt="Kaffeemaschine und Boiler frostsicher vorbereitet">
             </div>
             <div id="abreise-frostschutz" class="final-checklist split-checklist">
                 <div class="split-text">
                     <h3>8) Frostschutz WC und Waschbecken einfüllen</h3>
-                    <div class="warn">Wichtig: Nun ist die letzte Gelegenheit, die Toilette zu benutzen, denn es ist noch Wasser im Spülkasten.</div>
-                    <p>Drücke danach den Holzkeil so in die WC-Spültasten, dass diese in gedrückter Position bleiben.</p>
-                    <p>Im ersten Schuppen gibt es einen Kanister mit Frostschutzmittel. Fülle ungefähr die auf dem Bild dargestellte Menge in den Messbecher und schütte sie je zur Hälfte ins WC und ins Waschbecken im Bad. In der Küche oder Dusche muss nichts eingefüllt werden.</p>
+                    <div class="warn">Wichtig: Nun ist die letzte Gelegenheit, die Toilette zu benutzen, denn es ist
+                        noch Wasser im Spülkasten.</div>
+                    <p>Drücke danach den Holzkeil so in die WC-Spültasten, dass diese in gedrückter Position bleiben.
+                    </p>
+                    <p>Im ersten Schuppen gibt es einen Kanister mit Frostschutzmittel. Fülle ungefähr die auf dem Bild
+                        dargestellte Menge in den Messbecher und schütte sie je zur Hälfte ins WC und ins Waschbecken im
+                        Bad. In der Küche oder Dusche muss nichts eingefüllt werden.</p>
                 </div>
                 <div class="split-media">
-                    <img class="step-image" src="bilder/optimized/Bad_Frostschutz.webp" loading="lazy" decoding="async" alt="Frostschutzmittel für WC und Waschbecken im Bad">
+                    <img class="step-image" src="bilder/optimized/Bad_Frostschutz.webp" loading="lazy" decoding="async"
+                        alt="Frostschutzmittel für WC und Waschbecken im Bad">
                 </div>
             </div>
             <div id="abreise-sauna-wassereimer" class="final-checklist">
                 <h3>9) Sauna / Wassereimer leeren</h3>
-                <p>Leere den Wassereimer aus der Sauna, damit kein Wasser darin stehen bleibt und nicht einfrieren kann.</p>
+                <p>Leere den Wassereimer aus der Sauna, damit kein Wasser darin stehen bleibt und nicht einfrieren kann.
+                </p>
             </div>
             <div id="abreise-wasser-zuleitung-entleeren" class="final-checklist">
                 <h3>10) Wasser-Zuleitung entleeren</h3>
                 <p>Schließe nun im Keller das Handrad für das Hauptventil im Uhrzeigersinn vollständig.</p>
-                <p>Bringe danach den Kugelhahn in die senkrechte Position, damit das Wasser, das noch in den Leitungen steht, in die Kanne ablaufen kann.</p>
+                <p>Bringe danach den Kugelhahn in die senkrechte Position, damit das Wasser, das noch in den Leitungen
+                    steht, in die Kanne ablaufen kann.</p>
                 <p>Schütte das Wasser aus der Kanne außerhalb der Hütte weg und stelle die Kanne wieder unter.</p>
                 <p>Lass das Fenster in den Monaten April bis September offen. Im Winter bitte schließen.</p>
-                <img class="step-image" src="bilder/optimized/Keller_Hauptventil_Kanne.webp" loading="lazy" decoding="async" alt="Hauptventil und Kanne im Keller">
-                <img class="step-image" src="bilder/optimized/Keller_Wasseranschluss_offen.webp" loading="lazy" decoding="async" alt="Offener Wasseranschluss im Keller">
+                <img class="step-image" src="bilder/optimized/Keller_Hauptventil_Kanne.webp" loading="lazy"
+                    decoding="async" alt="Hauptventil und Kanne im Keller">
+                <img class="step-image" src="bilder/optimized/Keller_Wasseranschluss_offen.webp" loading="lazy"
+                    decoding="async" alt="Offener Wasseranschluss im Keller">
             </div>
             <div id="abreise-fensterlaeden" class="final-checklist">
                 <h3>11) Fensterläden schließen</h3>
@@ -1182,16 +1749,20 @@
             </div>
             <div id="abreise-abschliessen" class="final-checklist">
                 <h3>12) Abschließen</h3>
-                <p>Schließe die obere Stube und alle 4 Schuppen ab und lege die Schlüssel auf den Esstisch. Dort sollten nun 3 Schlüssel liegen.</p>
-                <img class="step-image" src="bilder/optimized/Stube_Schlüssel_bereitlegen.webp" loading="lazy" decoding="async" alt="Schlüssel auf dem Esstisch in der Stube">
+                <p>Schließe die obere Stube und alle 4 Schuppen ab und lege die Schlüssel auf den Esstisch. Dort sollten
+                    nun 3 Schlüssel liegen.</p>
+                <img class="step-image" src="bilder/optimized/Stube_Schlüssel_bereitlegen.webp" loading="lazy"
+                    decoding="async" alt="Schlüssel auf dem Esstisch in der Stube">
             </div>
             <div id="abreise-vorraete" class="final-checklist">
                 <h3>13) Vorräte und Hinweise</h3>
                 <ul>
                     <li>Gib bitte kurz Bescheid, wenn etwas fehlt oder knapp wird.</li>
                     <li>Melde Schäden oder Besonderheiten bitte direkt.</li>
-                    <li>Du kannst gerne haltbare Vorräte dort lassen. Es hilft, wenn du ein paar Bilder sendest, damit sich der Nächste daran orientieren kann.</li>
-                    <li>Arbeite am besten nach dem First-in-first-out-Prinzip. Wenn also noch Apfelsaft da ist, nimm zuerst diesen; deiner ist wahrscheinlich noch länger haltbar.</li>
+                    <li>Du kannst gerne haltbare Vorräte dort lassen. Es hilft, wenn du ein paar Bilder sendest, damit
+                        sich der Nächste daran orientieren kann.</li>
+                    <li>Arbeite am besten nach dem First-in-first-out-Prinzip. Wenn also noch Apfelsaft da ist, nimm
+                        zuerst diesen; deiner ist wahrscheinlich noch länger haltbar.</li>
                 </ul>
             </div>
         </div>
@@ -1209,380 +1780,380 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-                const SUPABASE_CONFIG = {
-                    url: 'https://muvarzxaqzffpbegwnno.supabase.co',
-                    anonKey: 'sb_publishable_9sa-CQxdMdgtEwJi3KAReg_OgguFAIF',
-                    bucket: 'slideshow',
-                    imagesTable: 'slideshow_images',
-                    moderationRequired: true
-                };
-                const SLIDESHOW_STORAGE_KEY = 'huttenAnleitungProSlideshowUploads';
-                const defaultSlideshowImages = [];
-                let supabaseClient = null;
-                let sharedSlideshowImages = [];
-                let uploadedSlideshowImages = [];
-                let slideshowImages = [...defaultSlideshowImages];
-                let currentSlideshowIndex = 0;
+        const SUPABASE_CONFIG = {
+            url: 'https://muvarzxaqzffpbegwnno.supabase.co',
+            anonKey: 'sb_publishable_9sa-CQxdMdgtEwJi3KAReg_OgguFAIF',
+            bucket: 'slideshow',
+            imagesTable: 'slideshow_images',
+            moderationRequired: true
+        };
+        const SLIDESHOW_STORAGE_KEY = 'huttenAnleitungProSlideshowUploads';
+        const defaultSlideshowImages = [];
+        let supabaseClient = null;
+        let sharedSlideshowImages = [];
+        let uploadedSlideshowImages = [];
+        let slideshowImages = [...defaultSlideshowImages];
+        let currentSlideshowIndex = 0;
 
-                function isSupabaseConfigured() {
-                    return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
-                }
-                function getSupabaseClient() {
-                    if (!isSupabaseConfigured() || !window.supabase?.createClient) {
-                        return null;
-                    }
-                    if (!supabaseClient) {
-                        supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-                    }
-                    return supabaseClient;
-                }
-                function setSlideshowUploadStatus(message, variant = 'info') {
-                    const statusEl = document.getElementById('slideshowUploadStatus');
-                    if (!statusEl) return;
-                    if (!message) {
-                        statusEl.style.display = 'none';
-                        statusEl.textContent = '';
-                        statusEl.className = 'tip';
-                        return;
-                    }
+        function isSupabaseConfigured() {
+            return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+        }
+        function getSupabaseClient() {
+            if (!isSupabaseConfigured() || !window.supabase?.createClient) {
+                return null;
+            }
+            if (!supabaseClient) {
+                supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+            }
+            return supabaseClient;
+        }
+        function setSlideshowUploadStatus(message, variant = 'info') {
+            const statusEl = document.getElementById('slideshowUploadStatus');
+            if (!statusEl) return;
+            if (!message) {
+                statusEl.style.display = 'none';
+                statusEl.textContent = '';
+                statusEl.className = 'tip';
+                return;
+            }
 
-                    statusEl.textContent = message;
-                    statusEl.style.display = 'block';
-                    statusEl.className = variant === 'error' ? 'warn' : 'tip';
-                }
-                function createReadableSlideshowTitle(rawTitle, createdAt) {
-                    const trimmed = (rawTitle || '').trim();
-                    const looksCryptic = /^[0-9a-f-]{24,}$/i.test(trimmed) || /^[0-9]{8,}$/i.test(trimmed);
-                    if (trimmed && !looksCryptic) {
-                        return trimmed;
-                    }
+            statusEl.textContent = message;
+            statusEl.style.display = 'block';
+            statusEl.className = variant === 'error' ? 'warn' : 'tip';
+        }
+        function createReadableSlideshowTitle(rawTitle, createdAt) {
+            const trimmed = (rawTitle || '').trim();
+            const looksCryptic = /^[0-9a-f-]{24,}$/i.test(trimmed) || /^[0-9]{8,}$/i.test(trimmed);
+            if (trimmed && !looksCryptic) {
+                return trimmed;
+            }
 
-                    const date = createdAt ? new Date(createdAt) : new Date();
-                    const dateLabel = date.toLocaleDateString('de-DE', {
-                        day: '2-digit',
-                        month: '2-digit',
-                        year: 'numeric'
-                    });
-                    return `Gemeinsames Bild vom ${dateLabel}`;
-                }
-                function updateSupabaseHints() {
-                    const storageHint = document.getElementById('slideshowStorageHint');
-                    const configHint = document.getElementById('supabaseConfigHint');
-                    const uploadHelp = document.getElementById('slideshowUploadHelp');
-                    const clearBtn = document.getElementById('clearSlideshowUploadsBtn');
-                    if (!storageHint || !configHint) return;
+            const date = createdAt ? new Date(createdAt) : new Date();
+            const dateLabel = date.toLocaleDateString('de-DE', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            return `Gemeinsames Bild vom ${dateLabel}`;
+        }
+        function updateSupabaseHints() {
+            const storageHint = document.getElementById('slideshowStorageHint');
+            const configHint = document.getElementById('supabaseConfigHint');
+            const uploadHelp = document.getElementById('slideshowUploadHelp');
+            const clearBtn = document.getElementById('clearSlideshowUploadsBtn');
+            if (!storageHint || !configHint) return;
 
-                    if (isSupabaseConfigured()) {
-                        storageHint.textContent = 'Eigene Bilder können direkt hochgeladen und mit allen geteilt werden.';
-                        configHint.textContent = SUPABASE_CONFIG.moderationRequired
-                            ? 'Neue Bilder erscheinen nach der Freigabe in der Diashow.'
-                            : 'Neue Bilder erscheinen direkt in der Diashow.';
-                        if (uploadHelp) {
-                            uploadHelp.textContent = SUPABASE_CONFIG.moderationRequired
-                                ? 'Tipp: Nach dem Hochladen erscheint das Bild nach der Freigabe in der Diashow.'
-                                : 'Tipp: Nach dem Upload erscheint das Bild direkt in der gemeinsamen Diashow.';
-                        }
-                        if (clearBtn) {
-                            clearBtn.style.display = 'none';
-                        }
-                        return;
-                    }
-
-                    storageHint.textContent = 'Eigene Bilder bleiben aktuell nur auf diesem Gerät gespeichert.';
-                    configHint.textContent = 'Sobald die gemeinsame Galerie aktiv ist, werden neue Bilder für alle sichtbar.';
-                    if (uploadHelp) {
-                        uploadHelp.textContent = 'Tipp: Nach dem Hochladen erscheint das Bild in der Diashow.';
-                    }
-                    if (clearBtn) {
-                        clearBtn.style.display = '';
-                    }
+            if (isSupabaseConfigured()) {
+                storageHint.textContent = 'Eigene Bilder können direkt hochgeladen und mit allen geteilt werden.';
+                configHint.textContent = SUPABASE_CONFIG.moderationRequired
+                    ? 'Neue Bilder erscheinen nach der Freigabe in der Diashow.'
+                    : 'Neue Bilder erscheinen direkt in der Diashow.';
+                if (uploadHelp) {
+                    uploadHelp.textContent = SUPABASE_CONFIG.moderationRequired
+                        ? 'Tipp: Nach dem Hochladen erscheint das Bild nach der Freigabe in der Diashow.'
+                        : 'Tipp: Nach dem Upload erscheint das Bild direkt in der gemeinsamen Diashow.';
                 }
-
-                // Interaktiver Menübaum für Allgemein
-                function showAllgemeinSection(sectionId) {
-                    const menu = document.getElementById('menubaum');
-                    const detailSections = ['einrichtung','wlan','internet','beleuchtung','musik','skischuhtrockner','skibindung','hofladen','diashow','belegungskalender','muellkalender','notfall'];
-                    detailSections.forEach(id => {
-                        document.getElementById(id).style.display = (id === sectionId) ? 'block' : 'none';
-                    });
-                    if (menu) {
-                        menu.style.display = sectionId === 'menubaum' ? 'block' : 'none';
-                    }
+                if (clearBtn) {
+                    clearBtn.style.display = 'none';
                 }
-                function getSlideshowImages() {
-                    return [...defaultSlideshowImages, ...sharedSlideshowImages, ...uploadedSlideshowImages];
-                }
-                function updateSlideshowState() {
-                    slideshowImages = getSlideshowImages();
-                    if (!slideshowImages.length) {
-                        currentSlideshowIndex = 0;
-                    } else if (currentSlideshowIndex >= slideshowImages.length) {
-                        currentSlideshowIndex = slideshowImages.length - 1;
-                    }
-                }
-                function renderSlideshow() {
-                    updateSlideshowState();
-                    const imageEl = document.getElementById('slideshowImage');
-                    const captionEl = document.getElementById('slideshowCaption');
-                    const metaEl = document.getElementById('slideshowMeta');
-                    const thumbsEl = document.getElementById('slideshowThumbs');
-                    if (!imageEl || !captionEl || !metaEl || !thumbsEl || !slideshowImages.length) {
-                        return;
-                    }
+                return;
+            }
 
-                    const currentImage = slideshowImages[currentSlideshowIndex];
-                    imageEl.src = currentImage.src;
-                    imageEl.alt = currentImage.title;
-                    captionEl.textContent = currentImage.title;
-                    metaEl.textContent = `Bild ${currentSlideshowIndex + 1} von ${slideshowImages.length}${currentImage.source ? ` • ${currentImage.source}` : ''}`;
+            storageHint.textContent = 'Eigene Bilder bleiben aktuell nur auf diesem Gerät gespeichert.';
+            configHint.textContent = 'Sobald die gemeinsame Galerie aktiv ist, werden neue Bilder für alle sichtbar.';
+            if (uploadHelp) {
+                uploadHelp.textContent = 'Tipp: Nach dem Hochladen erscheint das Bild in der Diashow.';
+            }
+            if (clearBtn) {
+                clearBtn.style.display = '';
+            }
+        }
 
-                    thumbsEl.innerHTML = slideshowImages.map((image, index) => `
+        // Interaktiver Menübaum für Allgemein
+        function showAllgemeinSection(sectionId) {
+            const menu = document.getElementById('menubaum');
+            const detailSections = ['einrichtung', 'wlan', 'internet', 'beleuchtung', 'musik', 'skischuhtrockner', 'skibindung', 'hofladen', 'diashow', 'belegungskalender', 'muellkalender', 'notfall'];
+            detailSections.forEach(id => {
+                document.getElementById(id).style.display = (id === sectionId) ? 'block' : 'none';
+            });
+            if (menu) {
+                menu.style.display = sectionId === 'menubaum' ? 'block' : 'none';
+            }
+        }
+        function getSlideshowImages() {
+            return [...defaultSlideshowImages, ...sharedSlideshowImages, ...uploadedSlideshowImages];
+        }
+        function updateSlideshowState() {
+            slideshowImages = getSlideshowImages();
+            if (!slideshowImages.length) {
+                currentSlideshowIndex = 0;
+            } else if (currentSlideshowIndex >= slideshowImages.length) {
+                currentSlideshowIndex = slideshowImages.length - 1;
+            }
+        }
+        function renderSlideshow() {
+            updateSlideshowState();
+            const imageEl = document.getElementById('slideshowImage');
+            const captionEl = document.getElementById('slideshowCaption');
+            const metaEl = document.getElementById('slideshowMeta');
+            const thumbsEl = document.getElementById('slideshowThumbs');
+            if (!imageEl || !captionEl || !metaEl || !thumbsEl || !slideshowImages.length) {
+                return;
+            }
+
+            const currentImage = slideshowImages[currentSlideshowIndex];
+            imageEl.src = currentImage.src;
+            imageEl.alt = currentImage.title;
+            captionEl.textContent = currentImage.title;
+            metaEl.textContent = `Bild ${currentSlideshowIndex + 1} von ${slideshowImages.length}${currentImage.source ? ` • ${currentImage.source}` : ''}`;
+
+            thumbsEl.innerHTML = slideshowImages.map((image, index) => `
                         <button class="slideshow-thumb${index === currentSlideshowIndex ? ' active' : ''}" type="button" onclick="showSlideshowImage(${index})" aria-label="${image.title}">
                             <img src="${image.src}" alt="${image.title}">
                         </button>
                     `).join('');
-                }
-                function showSlideshowImage(index) {
-                    currentSlideshowIndex = index;
-                    renderSlideshow();
-                }
-                function prevSlideshowImage() {
-                    updateSlideshowState();
-                    currentSlideshowIndex = (currentSlideshowIndex - 1 + slideshowImages.length) % slideshowImages.length;
-                    renderSlideshow();
-                }
-                function nextSlideshowImage() {
-                    updateSlideshowState();
-                    currentSlideshowIndex = (currentSlideshowIndex + 1) % slideshowImages.length;
-                    renderSlideshow();
-                }
-                function saveUploadedSlideshowImages() {
-                    if (isSupabaseConfigured()) return;
-                    localStorage.setItem(SLIDESHOW_STORAGE_KEY, JSON.stringify(uploadedSlideshowImages));
-                }
-                function loadUploadedSlideshowImages() {
-                    if (isSupabaseConfigured()) {
-                        uploadedSlideshowImages = [];
-                        updateSlideshowState();
-                        return;
-                    }
-                    try {
-                        const saved = localStorage.getItem(SLIDESHOW_STORAGE_KEY);
-                        uploadedSlideshowImages = saved ? JSON.parse(saved) : [];
-                    } catch {
-                        uploadedSlideshowImages = [];
-                    }
-                    updateSlideshowState();
-                }
-                function resizeImageFile(file) {
-                    return new Promise((resolve, reject) => {
-                        const reader = new FileReader();
-                        reader.onload = () => {
-                            const image = new Image();
-                            image.onload = () => {
-                                const maxDimension = 1600;
-                                let { width, height } = image;
-                                if (width > height && width > maxDimension) {
-                                    height = Math.round((height * maxDimension) / width);
-                                    width = maxDimension;
-                                } else if (height >= width && height > maxDimension) {
-                                    width = Math.round((width * maxDimension) / height);
-                                    height = maxDimension;
-                                }
-
-                                const canvas = document.createElement('canvas');
-                                canvas.width = width;
-                                canvas.height = height;
-                                const context = canvas.getContext('2d');
-                                context.drawImage(image, 0, 0, width, height);
-                                canvas.toBlob(blob => {
-                                    if (!blob) {
-                                        reject(new Error('Bild konnte nicht verarbeitet werden.'));
-                                        return;
-                                    }
-                                    resolve({
-                                        dataUrl: canvas.toDataURL('image/jpeg', 0.82),
-                                        blob
-                                    });
-                                }, 'image/jpeg', 0.82);
-                            };
-                            image.onerror = reject;
-                            image.src = reader.result;
-                        };
-                        reader.onerror = reject;
-                        reader.readAsDataURL(file);
-                    });
-                }
-                async function loadSharedSlideshowImages() {
-                    const client = getSupabaseClient();
-                    if (!client) return;
-
-                    const { data, error } = await client
-                        .from(SUPABASE_CONFIG.imagesTable)
-                        .select('file_path, public_url, title, source, created_at')
-                        .eq('approved', true)
-                        .order('created_at', { ascending: false });
-
-                    if (error) {
-                        setSlideshowUploadStatus('Freigegebene Bilder konnten noch nicht aus Supabase geladen werden. Bitte Bucket, Tabelle und Policies prüfen.', 'error');
-                        return;
-                    }
-
-                    sharedSlideshowImages = (await Promise.all((data || []).map(async item => {
-                        const { data: signedData, error: signedUrlError } = await client.storage
-                            .from(SUPABASE_CONFIG.bucket)
-                            .createSignedUrl(item.file_path, 60 * 60);
-
-                        if (signedUrlError || !signedData?.signedUrl) {
-                            return null;
+        }
+        function showSlideshowImage(index) {
+            currentSlideshowIndex = index;
+            renderSlideshow();
+        }
+        function prevSlideshowImage() {
+            updateSlideshowState();
+            currentSlideshowIndex = (currentSlideshowIndex - 1 + slideshowImages.length) % slideshowImages.length;
+            renderSlideshow();
+        }
+        function nextSlideshowImage() {
+            updateSlideshowState();
+            currentSlideshowIndex = (currentSlideshowIndex + 1) % slideshowImages.length;
+            renderSlideshow();
+        }
+        function saveUploadedSlideshowImages() {
+            if (isSupabaseConfigured()) return;
+            localStorage.setItem(SLIDESHOW_STORAGE_KEY, JSON.stringify(uploadedSlideshowImages));
+        }
+        function loadUploadedSlideshowImages() {
+            if (isSupabaseConfigured()) {
+                uploadedSlideshowImages = [];
+                updateSlideshowState();
+                return;
+            }
+            try {
+                const saved = localStorage.getItem(SLIDESHOW_STORAGE_KEY);
+                uploadedSlideshowImages = saved ? JSON.parse(saved) : [];
+            } catch {
+                uploadedSlideshowImages = [];
+            }
+            updateSlideshowState();
+        }
+        function resizeImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const image = new Image();
+                    image.onload = () => {
+                        const maxDimension = 1600;
+                        let { width, height } = image;
+                        if (width > height && width > maxDimension) {
+                            height = Math.round((height * maxDimension) / width);
+                            width = maxDimension;
+                        } else if (height >= width && height > maxDimension) {
+                            width = Math.round((width * maxDimension) / height);
+                            height = maxDimension;
                         }
 
-                        return {
-                            src: signedData.signedUrl,
-                            title: createReadableSlideshowTitle(item.title, item.created_at),
-                            source: item.source || 'Gemeinsame Galerie'
-                        };
-                    }))).filter(Boolean);
-
-                    if (!sharedSlideshowImages.length && (data || []).length) {
-                        setSlideshowUploadStatus('Freigegebene Bilder wurden gefunden, aber die Bild-URLs konnten nicht erzeugt werden. Bitte Bucket-Zugriff prüfen.', 'error');
-                        return;
-                    }
-
-                    setSlideshowUploadStatus('');
-                    renderSlideshow();
-                }
-                async function uploadImageToSupabase(file, processedImage) {
-                    const client = getSupabaseClient();
-                    const sanitizedBaseName = file.name
-                        .replace(/\.[^.]+$/, '')
-                        .toLowerCase()
-                        .replace(/[^a-z0-9]+/g, '-')
-                        .replace(/^-+|-+$/g, '') || 'huettenbild';
-                    const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${sanitizedBaseName}.jpg`;
-                    const targetFolder = SUPABASE_CONFIG.moderationRequired ? 'pending' : 'approved';
-                    const filePath = `${targetFolder}/${fileName}`;
-
-                    const { error: uploadError } = await client.storage
-                        .from(SUPABASE_CONFIG.bucket)
-                        .upload(filePath, processedImage.blob, {
-                            cacheControl: '3600',
-                            contentType: 'image/jpeg',
-                            upsert: false
-                        });
-
-                    if (uploadError) {
-                        throw uploadError;
-                    }
-
-                    const { error: insertError } = await client.from(SUPABASE_CONFIG.imagesTable).insert({
-                        file_path: filePath,
-                        public_url: null,
-                        title: createReadableSlideshowTitle(file.name.replace(/\.[^.]+$/, ''), new Date().toISOString()),
-                        approved: !SUPABASE_CONFIG.moderationRequired,
-                        source: 'Supabase Upload'
-                    });
-
-                    if (insertError) {
-                        throw insertError;
-                    }
-
-                    if (!SUPABASE_CONFIG.moderationRequired) {
-                        sharedSlideshowImages.unshift({
-                            src: URL.createObjectURL(processedImage.blob),
-                            title: createReadableSlideshowTitle(file.name.replace(/\.[^.]+$/, ''), new Date().toISOString()),
-                            source: 'Gemeinsame Galerie'
-                        });
-                    }
-                }
-                async function handleSlideshowUpload(event) {
-                    const files = Array.from(event.target.files || []);
-                    if (!files.length) return;
-
-                    setSlideshowUploadStatus('Bilder werden verarbeitet ...');
-
-                    try {
-                        if (isSupabaseConfigured()) {
-                            for (const file of files) {
-                                const processedImage = await resizeImageFile(file);
-                                await uploadImageToSupabase(file, processedImage);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const context = canvas.getContext('2d');
+                        context.drawImage(image, 0, 0, width, height);
+                        canvas.toBlob(blob => {
+                            if (!blob) {
+                                reject(new Error('Bild konnte nicht verarbeitet werden.'));
+                                return;
                             }
+                            resolve({
+                                dataUrl: canvas.toDataURL('image/jpeg', 0.82),
+                                blob
+                            });
+                        }, 'image/jpeg', 0.82);
+                    };
+                    image.onerror = reject;
+                    image.src = reader.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+        async function loadSharedSlideshowImages() {
+            const client = getSupabaseClient();
+            if (!client) return;
 
-                            await loadSharedSlideshowImages();
-                            updateSlideshowState();
-                            currentSlideshowIndex = slideshowImages.length - 1;
-                            renderSlideshow();
-                            setSlideshowUploadStatus(
-                                SUPABASE_CONFIG.moderationRequired
-                                    ? 'Upload erfolgreich. Die Bilder sind gespeichert und erscheinen nach Freigabe in der gemeinsamen Diashow.'
-                                    : 'Upload erfolgreich. Die Bilder sind jetzt in der gemeinsamen Diashow sichtbar.'
-                            );
-                            event.target.value = '';
-                            return;
-                        }
+            const { data, error } = await client
+                .from(SUPABASE_CONFIG.imagesTable)
+                .select('file_path, public_url, title, source, created_at')
+                .eq('approved', true)
+                .order('created_at', { ascending: false });
 
-                        for (const file of files) {
-                            const processedImage = await resizeImageFile(file);
-                            uploadedSlideshowImages.push({
-                            src: processedImage.dataUrl,
-                            title: file.name.replace(/\.[^.]+$/, ''),
-                            source: 'Eigener Upload'
-                        });
-                        }
+            if (error) {
+                setSlideshowUploadStatus('Freigegebene Bilder konnten noch nicht aus Supabase geladen werden. Bitte Bucket, Tabelle und Policies prüfen.', 'error');
+                return;
+            }
 
-                        saveUploadedSlideshowImages();
-                        updateSlideshowState();
-                        currentSlideshowIndex = slideshowImages.length - 1;
-                        renderSlideshow();
-                        setSlideshowUploadStatus('Upload lokal gespeichert. Diese Bilder sind nur auf diesem Gerät sichtbar.');
-                        event.target.value = '';
-                    } catch (error) {
-                        console.error(error);
-                        setSlideshowUploadStatus('Upload fehlgeschlagen. Bitte prüfe Bucket, Tabelle und Policies in Supabase.', 'error');
-                    }
+            sharedSlideshowImages = (await Promise.all((data || []).map(async item => {
+                const { data: signedData, error: signedUrlError } = await client.storage
+                    .from(SUPABASE_CONFIG.bucket)
+                    .createSignedUrl(item.file_path, 60 * 60);
+
+                if (signedUrlError || !signedData?.signedUrl) {
+                    return null;
                 }
-                function clearUploadedSlideshowImages() {
-                    if (isSupabaseConfigured()) return;
-                    uploadedSlideshowImages = [];
-                    saveUploadedSlideshowImages();
-                    currentSlideshowIndex = 0;
+
+                return {
+                    src: signedData.signedUrl,
+                    title: createReadableSlideshowTitle(item.title, item.created_at),
+                    source: item.source || 'Gemeinsame Galerie'
+                };
+            }))).filter(Boolean);
+
+            if (!sharedSlideshowImages.length && (data || []).length) {
+                setSlideshowUploadStatus('Freigegebene Bilder wurden gefunden, aber die Bild-URLs konnten nicht erzeugt werden. Bitte Bucket-Zugriff prüfen.', 'error');
+                return;
+            }
+
+            setSlideshowUploadStatus('');
+            renderSlideshow();
+        }
+        async function uploadImageToSupabase(file, processedImage) {
+            const client = getSupabaseClient();
+            const sanitizedBaseName = file.name
+                .replace(/\.[^.]+$/, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'huettenbild';
+            const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${sanitizedBaseName}.jpg`;
+            const targetFolder = SUPABASE_CONFIG.moderationRequired ? 'pending' : 'approved';
+            const filePath = `${targetFolder}/${fileName}`;
+
+            const { error: uploadError } = await client.storage
+                .from(SUPABASE_CONFIG.bucket)
+                .upload(filePath, processedImage.blob, {
+                    cacheControl: '3600',
+                    contentType: 'image/jpeg',
+                    upsert: false
+                });
+
+            if (uploadError) {
+                throw uploadError;
+            }
+
+            const { error: insertError } = await client.from(SUPABASE_CONFIG.imagesTable).insert({
+                file_path: filePath,
+                public_url: null,
+                title: createReadableSlideshowTitle(file.name.replace(/\.[^.]+$/, ''), new Date().toISOString()),
+                approved: !SUPABASE_CONFIG.moderationRequired,
+                source: 'Supabase Upload'
+            });
+
+            if (insertError) {
+                throw insertError;
+            }
+
+            if (!SUPABASE_CONFIG.moderationRequired) {
+                sharedSlideshowImages.unshift({
+                    src: URL.createObjectURL(processedImage.blob),
+                    title: createReadableSlideshowTitle(file.name.replace(/\.[^.]+$/, ''), new Date().toISOString()),
+                    source: 'Gemeinsame Galerie'
+                });
+            }
+        }
+        async function handleSlideshowUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            setSlideshowUploadStatus('Bilder werden verarbeitet ...');
+
+            try {
+                if (isSupabaseConfigured()) {
+                    for (const file of files) {
+                        const processedImage = await resizeImageFile(file);
+                        await uploadImageToSupabase(file, processedImage);
+                    }
+
+                    await loadSharedSlideshowImages();
+                    updateSlideshowState();
+                    currentSlideshowIndex = slideshowImages.length - 1;
                     renderSlideshow();
-                    setSlideshowUploadStatus('Lokale Bilder wurden aus diesem Browser entfernt.');
+                    setSlideshowUploadStatus(
+                        SUPABASE_CONFIG.moderationRequired
+                            ? 'Upload erfolgreich. Die Bilder sind gespeichert und erscheinen nach Freigabe in der gemeinsamen Diashow.'
+                            : 'Upload erfolgreich. Die Bilder sind jetzt in der gemeinsamen Diashow sichtbar.'
+                    );
+                    event.target.value = '';
+                    return;
                 }
-                function sendReservationRequest(event) {
-                    event.preventDefault();
-                    const form = event.target;
-                    const name = form.reservationName.value.trim();
-                    const guests = form.reservationGuests.value.trim();
-                    const arrival = form.reservationArrival.value;
-                    const departure = form.reservationDeparture.value;
-                    const extraMessage = form.reservationMessage.value.trim();
 
-                    if (!name || !guests || !arrival || !departure) {
-                        return;
-                    }
-
-                    if (departure < arrival) {
-                        window.alert('Das Abreisedatum muss nach der Anreise liegen.');
-                        return;
-                    }
-
-                    const lines = [
-                        'Hallo Manuel, ich möchte eine Reservierungsanfrage für die Hütte senden.',
-                        '',
-                        `Name: ${name}`,
-                        `Personen: ${guests}`,
-                        `Anreise: ${arrival}`,
-                        `Abreise: ${departure}`
-                    ];
-
-                    if (extraMessage) {
-                        lines.push(`Nachricht: ${extraMessage}`);
-                    }
-
-                    const message = encodeURIComponent(lines.join('\n'));
-                    window.open(`https://wa.me/4915202485714?text=${message}`, '_blank', 'noopener');
+                for (const file of files) {
+                    const processedImage = await resizeImageFile(file);
+                    uploadedSlideshowImages.push({
+                        src: processedImage.dataUrl,
+                        title: file.name.replace(/\.[^.]+$/, ''),
+                        source: 'Eigener Upload'
+                    });
                 }
+
+                saveUploadedSlideshowImages();
+                updateSlideshowState();
+                currentSlideshowIndex = slideshowImages.length - 1;
+                renderSlideshow();
+                setSlideshowUploadStatus('Upload lokal gespeichert. Diese Bilder sind nur auf diesem Gerät sichtbar.');
+                event.target.value = '';
+            } catch (error) {
+                console.error(error);
+                setSlideshowUploadStatus('Upload fehlgeschlagen. Bitte prüfe Bucket, Tabelle und Policies in Supabase.', 'error');
+            }
+        }
+        function clearUploadedSlideshowImages() {
+            if (isSupabaseConfigured()) return;
+            uploadedSlideshowImages = [];
+            saveUploadedSlideshowImages();
+            currentSlideshowIndex = 0;
+            renderSlideshow();
+            setSlideshowUploadStatus('Lokale Bilder wurden aus diesem Browser entfernt.');
+        }
+        function sendReservationRequest(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.reservationName.value.trim();
+            const guests = form.reservationGuests.value.trim();
+            const arrival = form.reservationArrival.value;
+            const departure = form.reservationDeparture.value;
+            const extraMessage = form.reservationMessage.value.trim();
+
+            if (!name || !guests || !arrival || !departure) {
+                return;
+            }
+
+            if (departure < arrival) {
+                window.alert('Das Abreisedatum muss nach der Anreise liegen.');
+                return;
+            }
+
+            const lines = [
+                'Hallo Manuel, ich möchte eine Reservierungsanfrage für die Hütte senden.',
+                '',
+                `Name: ${name}`,
+                `Personen: ${guests}`,
+                `Anreise: ${arrival}`,
+                `Abreise: ${departure}`
+            ];
+
+            if (extraMessage) {
+                lines.push(`Nachricht: ${extraMessage}`);
+            }
+
+            const message = encodeURIComponent(lines.join('\n'));
+            window.open(`https://wa.me/4915202485714?text=${message}`, '_blank', 'noopener');
+        }
         class HuttenAnleitungPro {
             constructor() {
                 this.currentStep = 0;
@@ -1841,17 +2412,17 @@
                 } else if (this.currentStep === 3) {
                     // Allgemein: Menübaum und keine anderen Abschnitte
                     this.sections.forEach(section => {
-                        if (["allgemein","menubaum","wlan","internet","musik","beleuchtung","skibindung","skischuhtrockner","einrichtung","hofladen","diashow","belegungskalender","notfall","muellkalender"].includes(section.id)) {
+                        if (["allgemein", "menubaum", "wlan", "internet", "musik", "beleuchtung", "skibindung", "skischuhtrockner", "einrichtung", "hofladen", "diashow", "belegungskalender", "notfall", "muellkalender"].includes(section.id)) {
                             section.style.display = 'block';
                         } else {
                             section.style.display = 'none';
                         }
                     });
                     // Nur Menübaum anzeigen, keine Detailabschnitte
-                    ['einrichtung','wlan','internet','beleuchtung','musik','skischuhtrockner','skibindung','hofladen','diashow','belegungskalender','muellkalender','notfall'].forEach(id => {
+                    ['einrichtung', 'wlan', 'internet', 'beleuchtung', 'musik', 'skischuhtrockner', 'skibindung', 'hofladen', 'diashow', 'belegungskalender', 'muellkalender', 'notfall'].forEach(id => {
                         document.getElementById(id).style.display = 'none';
                     });
-                    if (["einrichtung","wlan","internet","beleuchtung","musik","skischuhtrockner","skibindung","hofladen","diashow","belegungskalender","muellkalender","notfall"].includes(this.currentSection)) {
+                    if (["einrichtung", "wlan", "internet", "beleuchtung", "musik", "skischuhtrockner", "skibindung", "hofladen", "diashow", "belegungskalender", "muellkalender", "notfall"].includes(this.currentSection)) {
                         showAllgemeinSection(this.currentSection);
                     }
                 } else {
@@ -2005,8 +2576,8 @@
                     this.nextBtn.textContent = allAnkunftComplete
                         ? 'Nächstes Kapitel →'
                         : isLastAnkunftSection
-                        ? (hasOpenAnkunftSteps ? 'Offene Schritte prüfen →' : 'Nächstes Kapitel →')
-                        : 'Nächster Schritt →';
+                            ? (hasOpenAnkunftSteps ? 'Offene Schritte prüfen →' : 'Nächstes Kapitel →')
+                            : 'Nächster Schritt →';
                     return;
                 }
 
@@ -2021,8 +2592,8 @@
                     this.nextBtn.textContent = allAbreiseComplete
                         ? 'Nächstes Kapitel →'
                         : isLastAbreiseSection
-                        ? (hasOpenAbreiseSteps ? 'Offene Schritte prüfen →' : 'Nächstes Kapitel →')
-                        : 'Nächster Schritt →';
+                            ? (hasOpenAbreiseSteps ? 'Offene Schritte prüfen →' : 'Nächstes Kapitel →')
+                            : 'Nächster Schritt →';
                     return;
                 }
 
@@ -2055,4 +2626,5 @@
         });
     </script>
 </body>
+
 </html>
